@@ -1,0 +1,716 @@
+<title>Mary's Kids Hub Style Sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght,BNCE,INFM,SPAC@0,300..800,-100..100,0..100,0..100&display=swap">
+<style>
+/* Layout concept: a working miniature of the home page, built as stacked colour-blocked
+   panels with comic outlines and no sharp corners. Headlines are the client's own cut-out
+   alphabet, drawn letter by letter. Yellow "From ..." tags name the reference behind each idea.
+   Single bright theme by the client's choice; dark only inside the Legends world. */
+:root{
+  color-scheme:light;
+  --ink:#15133A; --ink-soft:#56547A; --paper:#FFFFFF; --mist:#F3F4FB;
+  --blue:#2F6BFF; --sky:#BFE6FF; --yellow:#FFD12E; --coral:#FF5A45; --pink:#FF7AB6; --green:#22C788; --purple:#8A4DFF; --orange:#FF9A1F;
+  --night:#0E1024; --on-night:#F4EEDD; --gold:#F2B544; --parch:#EAD9B6; --maroon:#7A2530;
+  --hand:"Shantell Sans","Comic Sans MS","Segoe Print",cursive;
+  --ui:"Figtree","Segoe UI",system-ui,sans-serif;
+  --body:var(--hand);
+  --r:32px; --r-m:20px; --r-s:14px; --line:3px;
+  --boing:cubic-bezier(.34,1.56,.64,1); --settle:cubic-bezier(.2,.8,.2,1);
+  --t-tap:120ms; --t-hover:240ms; --t-reveal:560ms;
+}
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-weight:500; font-size:17px; line-height:1.55}
+a{color:inherit; text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--purple); outline-offset:3px; border-radius:var(--r-s)}
+button{font:inherit; color:inherit; cursor:pointer}
+p{margin:0} h2,h3{margin:0; text-wrap:balance}
+img{display:block}
+.wrap{max-width:1200px; margin-inline:auto; padding-inline:16px; padding-block:14px 80px; display:flex; flex-direction:column; gap:22px}
+h3{font-family:var(--body); font-weight:800; font-size:1.15rem; line-height:1.25}
+.small{font-family:var(--ui); font-size:.9rem; font-weight:600}
+
+/* panels */
+.band{position:relative; border:var(--line) solid var(--ink); border-radius:var(--r); padding:clamp(22px,4.6vw,56px); display:flex; flex-direction:column; gap:26px; overflow:hidden; background:var(--bg,var(--paper)); color:var(--fg,var(--ink))}
+.band.dots::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.22; background-image:radial-gradient(var(--ink) 20%,transparent 22%); background-size:14px 14px; -webkit-mask-image:linear-gradient(130deg,#000,transparent 30%,transparent 70%,#000); mask-image:linear-gradient(130deg,#000,transparent 30%,transparent 70%,#000)}
+.band > *{position:relative}
+.head{display:flex; flex-direction:column; gap:12px; max-width:64ch}
+.from{align-self:flex-start; display:inline-flex; flex-wrap:wrap; gap:4px 8px; align-items:center; background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:12px; padding:4px 12px 4px 4px; font-family:var(--ui); font-size:.8rem; font-weight:600; line-height:1.3; transform:rotate(-.8deg)}
+.from b{background:var(--yellow); border-radius:8px; padding:2px 8px; font-weight:800; white-space:nowrap}
+
+/* custom lettering */
+.L{display:flex; flex-wrap:wrap; gap:.14em .36em; font-size:var(--ls,64px); line-height:0; margin:0}
+.L svg{display:block; overflow:visible; height:1.573em; margin:-.14em -.09em -.24em; flex:none}
+.L .k path{fill:var(--ink); stroke:var(--ink); stroke-width:48; stroke-linejoin:round}
+.L .w path{fill:#fff; stroke:#fff; stroke-width:30; stroke-linejoin:round}
+.L .f path{fill:var(--lf,var(--yellow))}
+.L .la{transform-box:fill-box; transform-origin:50% 90%}
+.L.go .la{animation:lpop .6s var(--boing) both; animation-delay:calc(var(--i)*38ms)}
+.L.wave .la{animation:lwave .5s ease both; animation-delay:calc(var(--i)*28ms)}
+@keyframes lpop{from{opacity:0; transform:translateY(40%) scale(.4) rotate(-14deg)} 55%{opacity:1; transform:translateY(-7%) scale(1.08) rotate(3deg)} to{opacity:1; transform:none}}
+@keyframes lwave{40%{transform:translateY(-14%) rotate(-4deg)} to{transform:none}}
+
+/* buttons: outlined, softly squared, with weight */
+.btn{position:relative; display:inline-flex; align-items:center; gap:.55em; font-family:var(--body); font-weight:800; font-size:1.05rem; line-height:1.1; text-decoration:none;
+  background:var(--b-bg,var(--yellow)); color:var(--b-fg,var(--ink)); border:var(--line) solid var(--ink); border-radius:var(--r-s); padding:14px 22px; min-height:52px; overflow:hidden;
+  box-shadow:0 6px 0 var(--ink); transition:transform var(--t-tap) var(--boing), box-shadow var(--t-tap) var(--boing)}
+.btn::before{content:""; position:absolute; top:-20%; bottom:-20%; left:-60%; width:38%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent); transform:skewX(-18deg); transition:left 0s}
+.btn .arr{display:inline-block; transition:transform var(--t-hover) var(--boing)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg); box-shadow:0 9px 0 var(--ink)}
+.btn:hover::before{left:130%; transition:left .55s ease}
+.btn:hover .arr{transform:translateX(5px)}
+.btn:active{transform:translateY(5px) scale(.985,.95); box-shadow:0 1px 0 var(--ink)}
+.btn.blue{--b-bg:var(--blue); --b-fg:#fff} .btn.white{--b-bg:#fff} .btn.coral{--b-bg:var(--coral); --b-fg:#fff} .btn.green{--b-bg:var(--green)} .btn.purple{--b-bg:var(--purple); --b-fg:#fff}
+.btn.ghost{--b-bg:transparent; box-shadow:none; border-style:dashed}
+.btn.ghost:hover{box-shadow:0 6px 0 var(--ink); --b-bg:#fff; border-style:solid}
+.btn[aria-pressed="true"]{--b-bg:var(--ink); --b-fg:#fff}
+.chipbtn{font-family:var(--ui); font-weight:800; font-size:.9rem; background:#fff; color:var(--ink); border:2.5px solid var(--ink); border-radius:12px; padding:8px 14px; min-height:44px; box-shadow:0 4px 0 var(--ink); transition:transform var(--t-tap) var(--boing), box-shadow var(--t-tap)}
+.chipbtn:hover{transform:translateY(-2px); box-shadow:0 6px 0 var(--ink)}
+.chipbtn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--ink)}
+.chipbtn[aria-pressed="true"]{background:var(--yellow)}
+.row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+
+/* review strip */
+.review{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; background:var(--ink); color:#fff; border-radius:var(--r-m); padding:12px 18px; font-family:var(--ui); font-size:.92rem; font-weight:600}
+.review p{margin-right:auto; max-width:70ch}
+.review .chipbtn{box-shadow:none; min-height:40px}
+
+/* 3D book */
+.book{--t:calc(var(--bw)*.13); position:relative; display:block; width:var(--bw,170px); aspect-ratio:640/910; perspective:1100px; background:none; border:0; padding:0; flex:none}
+.bk{position:absolute; inset:0; display:block; transform-style:preserve-3d; transform:rotateY(var(--ry,22deg)) rotateX(var(--rx,0deg)); transition:transform var(--t-hover) var(--settle)}
+.bk i{position:absolute; top:0; height:100%; display:block}
+.bk .f{left:0; width:100%; background:var(--front) center/cover; transform:translateZ(calc(var(--t)/2)); border-radius:4px 12px 12px 4px; box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.4)}
+.bk .b{left:0; width:100%; background:var(--sc); transform:translateZ(calc(var(--t)/-2)); border-radius:12px 4px 4px 12px}
+.bk .s{left:0; width:var(--t); background-color:var(--sc); background-image:var(--spine,none); background-size:100% 100%; transform:translateX(calc(var(--t)/-2)) rotateY(-90deg); border-radius:4px}
+.bk .p{right:0; width:var(--t); background:repeating-linear-gradient(90deg,#fff 0 2px,#e9e2d2 2px 3px); transform:translateX(calc(var(--t)/2)) rotateY(90deg); top:1.5%; height:97%; border-radius:3px}
+.book::after{content:""; position:absolute; left:6%; right:-6%; bottom:-9%; height:9%; background:radial-gradient(closest-side,rgba(21,19,58,.34),transparent); z-index:-1}
+.floaty{animation:bob 4.4s ease-in-out infinite; animation-delay:var(--d,0s)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* hero */
+.hero{--bg:var(--sky); transition:background-color var(--t-reveal) var(--settle), color var(--t-reveal) var(--settle); gap:30px}
+.nav{display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; background:#fff; color:var(--ink); border:var(--line) solid var(--ink); border-radius:var(--r-m); padding:8px 10px 8px 18px; box-shadow:0 6px 0 var(--ink)}
+.hero .nav .L{--ls:24px; margin-right:auto}
+.nav-links{display:flex; flex-wrap:wrap; gap:2px 16px}
+.nav-links a{font-family:var(--hand); font-weight:800; text-decoration:none; padding:8px 2px; font-variation-settings:"BNCE" 0,"INFM" 0}
+.nav-links a:hover,.nav-links a:focus-visible{animation:wig .5s steps(4) infinite; color:var(--blue)}
+@keyframes wig{0%{font-variation-settings:"BNCE" -100,"INFM" 30} 50%{font-variation-settings:"BNCE" 100,"INFM" 100} 100%{font-variation-settings:"BNCE" -100,"INFM" 30}}
+.nav .btn{min-height:44px; padding:8px 16px; font-size:.95rem; box-shadow:0 4px 0 var(--ink)}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:24px 40px; align-items:center}
+.hero-copy{display:flex; flex-direction:column; gap:20px; align-items:flex-start; min-width:0}
+.hero .L{--ls:clamp(46px,7.4vw,92px)}
+.welcome{background:#fff; color:var(--ink); border:var(--line) solid var(--ink); border-radius:var(--r-m); padding:16px 20px; max-width:440px; transform:rotate(-2deg); box-shadow:6px 7px 0 var(--ink); font-size:1.12rem; font-weight:700; line-height:1.4}
+.welcome s{text-decoration-color:var(--coral); text-decoration-thickness:4px; color:var(--ink-soft)}
+.welcome em{font-style:normal; color:var(--blue)}
+.welcome small{display:block; margin-top:8px; font-family:var(--ui); font-size:.78rem; font-weight:600; color:var(--ink-soft)}
+.now{display:flex; flex-direction:column; gap:8px; align-items:flex-start; min-height:150px}
+.now img{height:72px; width:auto; max-width:100%; object-fit:contain; object-position:left}
+.now p{max-width:40ch; font-weight:600}
+.feature{position:relative; display:flex; flex-direction:column; align-items:center; gap:34px; padding:26px 0 0; min-width:0}
+.feature .book{--bw:clamp(190px,27vw,310px)}
+.newstk{position:absolute; top:0; right:6%; background:var(--coral); color:#fff; font-family:var(--ui); font-weight:900; font-size:1rem; letter-spacing:.04em; padding:10px 14px; border:var(--line) solid var(--ink); border-radius:14px; transform:rotate(12deg); box-shadow:0 5px 0 var(--ink); z-index:3}
+.scribble{position:absolute; left:0; bottom:54px; width:120px; color:inherit; pointer-events:none}
+.scribble path{fill:none; stroke:currentColor; stroke-width:5; stroke-linecap:round; stroke-linejoin:round}
+.scribble-note{position:absolute; left:0; bottom:130px; font-family:var(--hand); font-weight:700; transform:rotate(-8deg)}
+.dots{display:flex; gap:10px}
+.dot{width:44px; height:44px; padding:0; background:none; border:0; display:grid; place-items:center}
+.dot i{display:block; width:18px; height:18px; border-radius:50%; border:var(--line) solid currentColor; background:transparent; transition:transform var(--t-hover) var(--boing), background-color var(--t-hover)}
+.dot[aria-pressed="true"] i{background:var(--yellow); transform:scale(1.35)}
+
+/* shelf */
+.shelf{display:flex; gap:clamp(22px,4vw,48px); overflow-x:auto; padding:26px 12px 34px; scroll-snap-type:x proximity; cursor:grab; scrollbar-width:thin; -webkit-overflow-scrolling:touch}
+.shelf.dragging{cursor:grabbing; scroll-snap-type:none}
+.slot{display:flex; flex-direction:column; align-items:center; gap:26px; scroll-snap-align:center; flex:none}
+.slot .book{--bw:clamp(150px,17vw,190px)}
+.slot span{font-weight:800; text-align:center; max-width:190px; line-height:1.25}
+
+/* world tiles */
+.tiles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+.tile{position:relative; display:block; padding:0; text-align:left; aspect-ratio:3/4; border:var(--line) solid var(--ink); border-radius:var(--r); overflow:hidden; background:var(--ink); box-shadow:7px 8px 0 var(--ink); transition:transform var(--t-hover) var(--boing), box-shadow var(--t-hover)}
+.tile img.art{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s var(--settle)}
+.tile:hover{transform:translateY(-8px) rotate(-1.2deg); box-shadow:10px 14px 0 var(--ink)}
+.tile:hover img.art{transform:scale(1.09)}
+.tile .cap{position:absolute; left:0; right:0; bottom:0; padding:60px 18px 18px; background:linear-gradient(transparent,rgba(14,16,36,.88)); color:#fff; display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+.tile .cap img{max-height:74px; max-width:86%; width:auto; height:auto}
+.tile .cap b{font-family:var(--ui); font-weight:800; font-size:.92rem}
+.tile .pop{position:absolute; top:12px; right:12px; width:74px; transform:rotate(10deg) scale(0); transition:transform var(--t-hover) var(--boing); filter:drop-shadow(0 3px 0 rgba(21,19,58,.4))}
+.tile:hover .pop,.tile:focus-visible .pop{transform:rotate(10deg) scale(1)}
+.dock{align-self:center; display:flex; gap:6px; background:#fff; border:var(--line) solid var(--ink); border-radius:var(--r-m); padding:6px; box-shadow:0 5px 0 var(--ink)}
+.dock span{width:52px; height:48px; display:grid; place-items:center; border-radius:12px}
+.dock span:first-child{background:var(--yellow)}
+.dock svg{width:26px; height:26px; fill:none; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+
+/* crafted world */
+.crafted{--bg:var(--sky); transition:background-color var(--t-reveal) var(--settle)}
+.crafted-top{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center}
+.crafted-top img{height:78px; width:auto; margin-right:auto}
+.scene{position:relative}
+.frame{aspect-ratio:16/9; border:var(--line) solid var(--ink); border-radius:var(--r); overflow:hidden; background:#fff; box-shadow:8px 9px 0 var(--ink)}
+.frame img{width:100%; height:100%; object-fit:cover; transform:scale(1.14) translateY(calc((var(--sp,.5) - .5)*-9%)); will-change:transform}
+.plate-stk{position:absolute; left:-8px; bottom:-26px; width:clamp(170px,26vw,300px); height:auto; transform:rotate(-5deg); filter:drop-shadow(0 6px 0 rgba(21,19,58,.35)); transition:transform var(--t-hover) var(--boing)}
+.plate-stk:hover{transform:rotate(-2deg) scale(1.05)}
+.margin{display:flex; align-items:flex-end; gap:14px; margin-top:20px; min-height:112px}
+.face{width:96px; height:96px; border-radius:50%; border:var(--line) solid var(--ink); background:#fff; object-fit:cover; flex:none; animation:bob 3.4s ease-in-out infinite}
+.bubble{position:relative; font-family:var(--hand); font-weight:700; font-size:1.1rem; line-height:1.3; background:#fff; color:var(--ink); border:var(--line) solid var(--ink); border-radius:22px; padding:12px 18px; max-width:340px; min-height:3.6em; margin-bottom:26px}
+.bubble::after{content:""; position:absolute; left:-11px; bottom:14px; width:18px; height:18px; background:#fff; border-left:var(--line) solid var(--ink); border-bottom:var(--line) solid var(--ink); transform:rotate(45deg); border-radius:0 0 0 5px}
+.panels{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:18px}
+.panel{--p:1; --dir:1; position:relative; margin:0; border:var(--line) solid var(--ink); border-radius:var(--r-m); background:#fff; overflow:hidden; box-shadow:6px 6px 0 var(--ink); height:clamp(180px,25vw,300px);
+  transform:translateX(calc((1 - var(--p))*var(--dir)*50px)) rotate(calc((1 - var(--p))*var(--dir)*3deg)); opacity:calc(.3 + var(--p)*.7)}
+.panel img{width:100%; height:100%; object-fit:cover}
+.panel::after{content:""; position:absolute; inset:0; background:linear-gradient(120deg,#8CC4FF,#FFE27A); mix-blend-mode:multiply; clip-path:inset(0 calc((1 - var(--p))*100%) 0 0)}
+.panel:nth-child(1){grid-column:1/8; --dir:-1} .panel:nth-child(2){grid-column:8/13}
+.panel:nth-child(3){grid-column:1/6; --dir:-1} .panel:nth-child(4){grid-column:6/13}
+
+/* legends world */
+.legends{--bg:var(--night); --fg:var(--on-night)}
+.legends::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 18% 40%,rgba(242,181,68,.3),transparent 46%); pointer-events:none}
+.fly{position:absolute; width:7px; height:7px; border-radius:50%; background:#FFE9A8; box-shadow:0 0 12px 4px rgba(255,220,120,.7); animation:fly 7s ease-in-out infinite, blink 2.6s ease-in-out infinite; animation-delay:var(--d,0s); pointer-events:none}
+@keyframes fly{50%{transform:translate(34px,-46px)}} @keyframes blink{50%{opacity:.15}}
+.leg-grid{display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); gap:28px; align-items:center}
+.harriet{width:100%; height:auto; border-radius:var(--r); border:var(--line) solid var(--gold); box-shadow:0 0 50px rgba(242,181,68,.35)}
+.leg-copy{display:flex; flex-direction:column; gap:16px; min-width:0}
+.leg-copy > img{width:min(100%,340px); height:auto}
+.leg-copy h3{color:var(--gold); font-size:1.4rem}
+.lantern{--x:38%; --y:42%; position:relative; aspect-ratio:16/10; border-radius:var(--r-m); border:var(--line) solid var(--gold); cursor:none; touch-action:none; overflow:hidden}
+.lantern img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 12%}
+.lantern::after{content:""; position:absolute; inset:0; background:
+  radial-gradient(circle 180px at var(--x) var(--y), rgba(242,181,68,.24) 0, rgba(242,181,68,.1) 35%, rgba(14,16,36,0) 36%),
+  radial-gradient(circle 205px at var(--x) var(--y), transparent 0, transparent 52%, rgba(14,16,36,.97) 100%)}
+
+/* devotional world */
+.guwg{--bg:var(--parch)}
+.rays{position:absolute; inset:-40%; background:repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,255,255,.6) 0 6deg, transparent 6deg 18deg); animation:spin 70s linear infinite; -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0,transparent 60%); mask-image:radial-gradient(circle at 50% 30%,#000 0,transparent 60%); pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.g-grid{display:grid; grid-template-columns:auto minmax(0,1fr); gap:28px 48px; align-items:center}
+.g-grid .book{--bw:clamp(180px,22vw,260px); margin:12px 20px 34px}
+.g-copy{display:flex; flex-direction:column; gap:16px; align-items:flex-start; min-width:0}
+.g-copy > img{width:min(100%,380px); height:auto}
+.days{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; width:min(100%,460px)}
+.day{aspect-ratio:1; min-width:0; padding:0; font-family:var(--ui); font-weight:800; font-size:.86rem; background:#fff7e6; border:2.5px solid var(--maroon); color:var(--maroon); border-radius:10px; transition:transform var(--t-tap) var(--boing), background-color var(--t-hover)}
+.day:hover{transform:translateY(-3px) rotate(-4deg)}
+.day[aria-pressed="true"]{background:var(--maroon); color:#fff; transform:rotate(3deg)}
+.spread{width:100%; height:auto; transform:rotate(calc(-4deg + var(--sp,1)*4deg)) scale(calc(.88 + var(--sp,1)*.12))}
+
+/* club */
+.club{--bg:var(--coral); --fg:#fff}
+.club-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px}
+.card{background:#fff; color:var(--ink); border:var(--line) solid var(--ink); border-radius:var(--r-m); padding:20px; display:flex; flex-direction:column; gap:14px; box-shadow:6px 7px 0 var(--ink); min-width:0}
+.wall{display:flex; gap:12px}
+.pin{flex:1; aspect-ratio:4/5; min-width:0; border:2.5px dashed var(--ink-soft); border-radius:12px; display:grid; place-items:center; text-align:center; font-family:var(--ui); font-size:.78rem; font-weight:700; color:var(--ink-soft); padding:6px; transform:rotate(var(--r,0deg))}
+.cookie{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; background:var(--yellow); color:var(--ink); border:var(--line) solid var(--ink); border-radius:var(--r-m); padding:14px 18px; font-weight:700}
+
+/* system */
+.sys{--bg:var(--mist); --lf:var(--purple)}
+.sys-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px}
+.play{display:flex; flex-direction:column; gap:14px}
+.play input{font:inherit; font-weight:700; width:100%; padding:12px 16px; border:var(--line) solid var(--ink); border-radius:var(--r-s); background:#fff; color:var(--ink)}
+.play .out{min-height:110px; background:var(--o-bg,var(--blue)); border:var(--line) solid var(--ink); border-radius:var(--r-m); padding:24px 22px; display:grid; align-items:center; transition:background-color var(--t-hover)}
+.play .out .L{--ls:clamp(34px,6vw,64px)}
+.swatches{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px}
+.sw{display:flex; flex-direction:column; align-items:stretch; padding:0; text-align:left; background:#fff; border:2.5px solid var(--ink); border-radius:var(--r-s); overflow:hidden; transition:transform var(--t-tap) var(--boing)}
+.sw:hover{transform:translateY(-3px) rotate(-1.5deg)} .sw:active{transform:scale(.95)}
+.sw i{display:block; height:58px; border-bottom:2.5px solid var(--ink)}
+.sw span{padding:6px 8px 8px; font-family:var(--ui); font-size:.78rem; font-weight:700; line-height:1.25}
+.sw code{font-family:ui-monospace,Consolas,monospace; font-weight:500}
+.refs{display:flex; flex-direction:column}
+.ref{display:grid; grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) auto; gap:6px 18px; padding:12px 0; border-top:2px solid var(--ink); align-items:baseline}
+.ref b{font-weight:800}
+.ref a.go{font-family:var(--ui); font-weight:800; font-size:.86rem; white-space:nowrap}
+ul.plain{margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:8px}
+
+/* intro loader */
+.intro{position:fixed; inset:0; z-index:100; background:var(--yellow); display:grid; place-items:center; transition:transform .55s var(--settle)}
+.intro.out{transform:translateY(-102%)}
+.intro-in{display:flex; flex-direction:column; align-items:center; gap:14px; padding:20px; text-align:center}
+.intro img{width:120px; animation:bob 1s ease-in-out infinite}
+.intro .L{--ls:72px; --lf:var(--blue); justify-content:center}
+.intro .joke{font-family:var(--hand); font-weight:700; font-size:1.2rem}
+.bit{position:fixed; width:10px; height:14px; border-radius:3px; pointer-events:none; z-index:50}
+
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after{animation:none !important; transition:none !important}
+@media (max-width:860px){
+  .hero-grid,.leg-grid,.g-grid{grid-template-columns:1fr}
+  .feature{order:-1}
+  .tiles{grid-template-columns:1fr} .tile{aspect-ratio:4/3}
+  .frame{aspect-ratio:4/3}
+  .panels{grid-template-columns:1fr} .panel:nth-child(n){grid-column:auto; height:auto; aspect-ratio:10/7}
+  .ref{grid-template-columns:1fr}
+  .scribble,.scribble-note{display:none}
+  .g-grid .book{margin-inline:auto}
+  .hero .nav .L{--ls:19px}
+}
+</style>
+
+<main class="wrap">
+
+<div class="review">
+  <p>Style sheet, draft 4. This is a working miniature of the home page. Yellow tags name the reference each idea came from.</p>
+  <button class="chipbtn" id="introBtn" type="button">Play the intro</button>
+  <button class="chipbtn" id="motionBtn" type="button" aria-pressed="true">Motion: on</button>
+</div>
+
+<section class="band dots hero" id="hero">
+  <nav class="nav" aria-label="Sample site menu">
+    <p class="L" data-t="Mary's Kids Hub" data-fills="var(--coral)|var(--blue)|var(--green)"></p>
+    <span class="nav-links"><a href="#shelf">Books</a><a href="#worlds">Worlds</a><a href="#legends">Watch</a><a href="#club">Book Club</a><a href="#club">Grown-ups</a></span>
+    <a class="btn purple" href="#shelf">Cart <span class="arr">→</span></a>
+  </nav>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="from"><b>From Bluey</b> floating menu pill, tilted welcome card, a character crossing out the heading</p>
+      <h2 class="L" id="heroL" data-t="Find your story"></h2>
+      <p class="welcome">Welcome to the home of <s>boring books</s> <em>Joey, Essie, Dave, Harriet and five knights in armour.*</em><small>*Armour sold separately.</small></p>
+      <div class="now">
+        <img id="nowMark" src="assets/wm-joey.webp" alt="Joey. Your not so regular guy">
+        <p id="nowLine">His project gets wiped the night before the expo. He rebuilds it, and himself.</p>
+      </div>
+      <div class="row">
+        <a class="btn" href="#shelf">See all the books <span class="arr">→</span></a>
+        <a class="btn white" href="#worlds">Pick a world</a>
+      </div>
+    </div>
+    <div class="feature">
+      <span class="newstk">NEW!</span>
+      <button class="book floaty" id="heroBook" type="button" aria-label="Featured book. Tap to see the next one" style="--front:url(assets/cover-joey.webp); --spine:url(assets/spine-joey.webp); --sc:#1F5BD8"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></button>
+      <span class="scribble-note">tap the book</span>
+      <svg class="scribble" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 12c8 34 40 52 86 40"/><path d="M76 38l18 14-20 12"/></svg>
+      <div class="dots" id="dots" role="group" aria-label="Choose the featured book"></div>
+      <p class="from"><b>From Wimpy Kid</b> floating 3D covers and a hand-drawn arrow <b>From LEGO</b> the whole room changes with the book <b>From Playdate</b> a sticker slapped on at an angle</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shelf" style="--bg:var(--yellow); --lf:var(--blue)">
+  <div class="head">
+    <h2 class="L" data-t="The whole shelf"></h2>
+    <p>Your five covers and spines as real 3D books. Drag the shelf sideways, and move over a book to turn it in your hand.</p>
+    <p class="from"><b>From Wimpy Kid</b> the drag-to-scroll shelf <b>From Dav Pilkey</b> cover art is the hero, the interface stays quiet</p>
+  </div>
+  <div class="shelf" id="shelfRow" tabindex="0" aria-label="Book shelf, scroll sideways">
+    <div class="slot"><div class="book" style="--front:url(assets/cover-joey.webp); --spine:url(assets/spine-joey.webp); --sc:#1F5BD8"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></div><span>Joey</span></div>
+    <div class="slot"><div class="book" style="--front:url(assets/cover-essie.webp); --spine:url(assets/spine-essie.webp); --sc:#E0862A"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></div><span>Essie Lane</span></div>
+    <div class="slot"><div class="book" style="--front:url(assets/cover-dave.webp); --spine:url(assets/spine-dave.webp); --sc:#3E9B1F"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></div><span>Dave</span></div>
+    <div class="slot"><div class="book" style="--front:url(assets/cover-legends.webp); --sc:#12233F"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></div><span>The Midnight Road to Freedom</span></div>
+    <div class="slot"><div class="book" style="--front:url(assets/cover-guwg.webp); --sc:#C9B48C"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></div><span>Growing Up with God</span></div>
+  </div>
+</section>
+
+<section class="band" id="worlds" style="--lf:var(--purple)">
+  <div class="head">
+    <h2 class="L" data-t="Pick a world"></h2>
+    <p>Three big doors instead of a long menu. Each one opens a world that looks like its own books.</p>
+    <p class="from"><b>From LEGO Kids</b> picture tiles, one page per theme <b>From PBS Kids</b> a few giant choices beat twelve small ones</p>
+  </div>
+  <div class="tiles">
+    <button class="tile" type="button" data-go="#crafted"><img class="art" src="assets/art-joey.webp" alt="" loading="lazy"><img class="pop" src="assets/st-backpack.webp" alt=""><span class="cap"><img src="assets/wm-crafted-blue.webp" alt="Crafted"><b>Joey · Essie Lane · Dave</b></span></button>
+    <button class="tile" type="button" data-go="#legends"><img class="art" src="assets/art-harriet.webp" alt="" loading="lazy"><img class="pop" src="assets/st-bell.webp" alt=""><span class="cap"><img src="assets/wm-legends-color.webp" alt="Chronicles of Legends"><b>The Midnight Road to Freedom</b></span></button>
+    <button class="tile" type="button" data-go="#guwg"><img class="art" src="assets/cover-guwg.webp" alt="Growing Up with God" loading="lazy" style="object-position:50% 100%"><img class="pop" src="assets/st-peace.webp" alt=""><span class="cap"><b>Growing Up with God · a 30-day devotional</b></span></button>
+  </div>
+  <div class="dock" aria-label="Sample phone menu">
+    <span><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2zM5 5v16M9 7h6"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l5-2.5z"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5M15.5 14.4c2.6-.2 4.6 1.2 5.2 4"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="M3 5h3l2.2 10h9.6L20 8H7.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span>
+  </div>
+  <p class="small" style="align-self:center">On phones the menu becomes a thumb dock, as on LEGO Kids.</p>
+</section>
+
+<section class="band dots crafted" id="crafted" style="--lf:var(--blue)">
+  <div class="crafted-top">
+    <img id="cMark" src="assets/wm-crafted-blue.webp" alt="Crafted">
+    <div class="row" id="cTabs">
+      <button class="chipbtn" type="button" data-c="joey" aria-pressed="true">Joey</button>
+      <button class="chipbtn" type="button" data-c="essie" aria-pressed="false">Essie Lane</button>
+      <button class="chipbtn" type="button" data-c="dave" aria-pressed="false">Dave</button>
+    </div>
+  </div>
+  <p class="from"><b>From Bluey</b> the scene is the hero <b>From Wimpy Kid</b> a character in the margin whose speech types itself out</p>
+  <div class="scene">
+    <div class="frame" id="frame"><img id="cArt" src="assets/art-joey.webp" alt="Joey daydreams at his desk; his thought cloud shows a city of glass towers and wind turbines"></div>
+    <img class="plate-stk" id="cPlate" src="assets/wm-joey.webp" alt="Joey. Your not so regular guy">
+  </div>
+  <div class="margin">
+    <img class="face" id="cFace" src="assets/joey-face.webp" alt="Joey">
+    <p class="bubble" id="bubble" aria-live="polite">They can twist the truth. But they can’t stop the rise.</p>
+    <button class="chipbtn" type="button" id="bubbleBtn" style="margin-bottom:26px">Next line</button>
+  </div>
+  <div class="head">
+    <h3 style="font-size:1.4rem">Joey's story, told by scrolling</h3>
+    <p>Four of your 58 drawings. Scroll slowly: each panel slides into place and colour sweeps across it.</p>
+  </div>
+  <div class="panels">
+    <figure class="panel"><img src="assets/joey-1.webp" alt="Joey on his bed with a laptop under a banner reading Let's build something incredible" loading="lazy"></figure>
+    <figure class="panel"><img src="assets/joey-2.webp" alt="Joey walks past classmates who ignore him; caption reads I was ghosted in real life" loading="lazy"></figure>
+    <figure class="panel"><img src="assets/joey-3.webp" alt="Joey seen from behind facing a rising line labelled betrayal, silence, service, strength, rise" loading="lazy"></figure>
+    <figure class="panel"><img src="assets/joey-4.webp" alt="Joey in bed looking at the city at night" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band legends" id="legends">
+  <span class="fly" style="left:8%; top:20%"></span><span class="fly" style="left:30%; top:70%; --d:-2s"></span><span class="fly" style="left:55%; top:12%; --d:-4s"></span><span class="fly" style="left:78%; top:60%; --d:-1s"></span><span class="fly" style="left:92%; top:28%; --d:-5s"></span><span class="fly" style="left:44%; top:88%; --d:-3s"></span>
+  <div class="leg-grid">
+    <img class="harriet" src="assets/art-harriet.webp" alt="Harriet Tubman holds a lantern high as she leads a group through a moonlit forest" loading="lazy">
+    <div class="leg-copy">
+      <img src="assets/wm-legends-color.webp" alt="Chronicles of Legends">
+      <h3>The Midnight Road to Freedom</h3>
+      <p>Read the page by lantern light. Move your pointer, or drag a finger, across it.</p>
+      <div class="lantern" id="lantern"><img src="assets/page-legends.webp" alt="A page of the graphic novel: Harriet leads a group through the forest and across a river at night" loading="lazy"></div>
+      <p class="from"><b>From LEGO Kids</b> a world that looks nothing like the others, yet sits in the same frame</p>
+      <p class="small" style="opacity:.8">The only dark section on the site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band guwg" id="guwg">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="g-grid">
+    <div class="book floaty" style="--front:url(assets/cover-guwg.webp); --sc:#C9B48C"><span class="bk"><i class="b"></i><i class="s"></i><i class="p"></i><i class="f"></i></span></div>
+    <div class="g-copy">
+      <img src="assets/wm-guwg.webp" alt="Growing Up with God. Armed in faith, rising in strength">
+      <p style="font-weight:700; color:var(--maroon)">Thirty days, one short story a day. Tap a day to mark it read.</p>
+      <div class="days" id="days"></div>
+      <p class="small" id="dayCount">0 of 30 days read</p>
+      <a class="btn coral" href="#guwg" id="dayBtn">Start day one <span class="arr">→</span></a>
+    </div>
+  </div>
+  <img class="spread" id="spread" src="assets/guwg-spread.webp" alt="An open copy of Growing Up with God showing comic pages" loading="lazy">
+  <p class="from"><b>From Tom Gates</b> something small to do every day, so there is a reason to come back</p>
+</section>
+
+<section class="band dots club" id="club">
+  <div class="head">
+    <h2 class="L" data-t="Join the club"></h2>
+    <p class="from"><b>From Roald Dahl</b> one question at the door: reader or grown-up <b>From Tom Gates</b> a monthly challenge and a wall of readers' work</p>
+  </div>
+  <div class="club-grid">
+    <div class="card">
+      <div class="row">
+        <button class="btn" type="button" id="doorKid" aria-pressed="true">I am a reader</button>
+        <button class="btn white" type="button" id="doorAdult" aria-pressed="false">I am a grown-up</button>
+      </div>
+      <h3 id="doorTitle">This month's challenge</h3>
+      <p id="doorText">Draw the robot Joey should build next. The best ones go up on the wall. Ask a grown-up to send yours in.</p>
+      <a class="btn blue" href="#club" id="doorBtn">See how it works <span class="arr">→</span></a>
+    </div>
+    <div class="card">
+      <h3>The wall</h3>
+      <div class="wall"><span class="pin" style="--r:-3deg">A reader's drawing goes here</span><span class="pin" style="--r:2deg">and here</span><span class="pin" style="--r:-1deg">and here</span></div>
+      <p class="small">Empty until real readers send work in. Nothing is posted without a parent.</p>
+    </div>
+  </div>
+  <div class="cookie" id="cookie">
+    <span>We only use the cookies that keep the site working. None of the following-you-around kind.</span>
+    <button class="btn white" type="button" id="cookieBtn">Fair enough</button>
+  </div>
+  <p class="from"><b>From Wimpy Kid</b> even the cookie notice gets a line of its own</p>
+</section>
+
+<section class="band sys" id="system">
+  <div class="head">
+    <h2 class="L" data-t="The system"></h2>
+    <p>The parts everything above is made from.</p>
+  </div>
+  <div class="sys-grid">
+    <div class="card play">
+      <h3>Your alphabet, live</h3>
+      <label class="small" for="typeIn">Type a headline (letters, numbers and full stops)</label>
+      <input id="typeIn" type="text" maxlength="26" value="Rise of the Underdog" autocomplete="off">
+      <div class="out" id="typeOut"><p class="L" id="typeL" data-t="Rise of the Underdog"></p></div>
+      <div class="row" id="fillPicks">
+        <button class="chipbtn" type="button" data-f="#FFD12E" data-b="#2F6BFF" aria-pressed="true">Yellow on blue</button>
+        <button class="chipbtn" type="button" data-f="#FF5A45" data-b="#FFD12E" aria-pressed="false">Coral on yellow</button>
+        <button class="chipbtn" type="button" data-f="#22C788" data-b="#15133A" aria-pressed="false">Green on ink</button>
+        <button class="chipbtn" type="button" data-f="#8A4DFF" data-b="#FFFFFF" aria-pressed="false">Purple on white</button>
+      </div>
+      <p class="small">All 63 of your SVG letters are mapped. Each letter is its own shape, so it can pop, wave or bounce on its own. The set has no ! ? , or &amp; yet, and I build the apostrophe from your full stop.</p>
+    </div>
+    <div class="card">
+      <h3>Colour. Tap to copy.</h3>
+      <div class="swatches">
+        <button class="sw" type="button" data-hex="#2F6BFF"><i style="background:#2F6BFF"></i><span>Electric blue<br><code>#2F6BFF</code></span></button>
+        <button class="sw" type="button" data-hex="#FFD12E"><i style="background:#FFD12E"></i><span>Sunshine<br><code>#FFD12E</code></span></button>
+        <button class="sw" type="button" data-hex="#FF5A45"><i style="background:#FF5A45"></i><span>Coral red<br><code>#FF5A45</code></span></button>
+        <button class="sw" type="button" data-hex="#22C788"><i style="background:#22C788"></i><span>Pitch green<br><code>#22C788</code></span></button>
+        <button class="sw" type="button" data-hex="#8A4DFF"><i style="background:#8A4DFF"></i><span>Grape<br><code>#8A4DFF</code></span></button>
+        <button class="sw" type="button" data-hex="#FF7AB6"><i style="background:#FF7AB6"></i><span>Bubblegum<br><code>#FF7AB6</code></span></button>
+        <button class="sw" type="button" data-hex="#FF9A1F"><i style="background:#FF9A1F"></i><span>Tangerine<br><code>#FF9A1F</code></span></button>
+        <button class="sw" type="button" data-hex="#BFE6FF"><i style="background:#BFE6FF"></i><span>Sky<br><code>#BFE6FF</code></span></button>
+        <button class="sw" type="button" data-hex="#15133A"><i style="background:#15133A"></i><span>Ink<br><code>#15133A</code></span></button>
+      </div>
+      <p id="copyNote" aria-live="polite">No single brand colour. Ink outlines and white hold it together, each section takes one bright as its own, and every world borrows its colours from its cover.</p>
+    </div>
+    <div class="card">
+      <h3>Buttons</h3>
+      <div class="row">
+        <button class="btn" type="button">Buy the book <span class="arr">→</span></button>
+        <button class="btn blue" type="button">Watch</button>
+        <button class="btn coral" type="button">Join</button>
+        <button class="btn white" type="button">Peek inside</button>
+        <button class="btn ghost" type="button">Maybe later</button>
+      </div>
+      <p>A thick ink outline, softly squared corners, and a hard shadow that makes it look pressable. On hover it lifts, tilts a touch, and a shine sweeps across. On press it sinks into its shadow.</p>
+      <h3>Corners</h3>
+      <p>Nothing on the site has a sharp corner: 32px on panels, 20px on cards and frames, 14px on buttons.</p>
+      <h3>Reading text</h3>
+      <div class="row"><button class="chipbtn" type="button" id="bodyBtn" aria-pressed="false">Switch to a clean face</button></div>
+      <p class="small">The handwritten face you chose is on. My advice is still handwriting for speech and labels, a clean face for long paragraphs.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Where each reference shows up on this page</h3>
+    <div class="refs">
+      <div class="ref"><b>Wimpy Kid</b><span>Joke loader with a face and a counter. Headlines that arrive letter by letter. Floating 3D covers with a hand-drawn arrow. Drag shelf. A character in the margin with typed speech. A joke in the cookie notice.</span><a class="go" href="#hero">Intro, hero, shelf, Crafted</a></div>
+      <div class="ref"><b>Bluey</b><span>Floating menu pill. Tilted welcome card with a crossed-out heading. Illustrated scene as the hero of a world. A site that is colourful everywhere yet still feels like one place.</span><a class="go" href="#hero">Hero, Crafted</a></div>
+      <div class="ref"><b>LEGO Kids</b><span>Picture tiles as doors. Every theme gets a page in its own colours. Thumb dock on phones.</span><a class="go" href="#worlds">Pick a world, hero colour change</a></div>
+      <div class="ref"><b>PBS Kids</b><span>A few giant choices on the first screen.</span><a class="go" href="#worlds">Pick a world</a></div>
+      <div class="ref"><b>Roald Dahl</b><span>"I am a child / I am a grown-up" at the door, with a different page for each.</span><a class="go" href="#club">Join the club</a></div>
+      <div class="ref"><b>Tom Gates</b><span>A daily or monthly thing to do, and a gallery of readers' work.</span><a class="go" href="#guwg">30 days, the wall</a></div>
+      <div class="ref"><b>Dav Pilkey</b><span>Artwork does the shouting, interface stays quiet. Jokes hidden in footnotes.</span><a class="go" href="#hero">Welcome card, shelf</a></div>
+      <div class="ref"><b>Playdate</b><span>A sticker slapped on at an angle. Short, confident sentences that suit teenagers.</span><a class="go" href="#hero">Hero</a></div>
+      <div class="ref"><b>Toca Boca</b><span>A face simple enough to be the loader.</span><a class="go" href="#hero">Intro (replay it up top)</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>What would take it further</h3>
+    <ul class="plain">
+      <li>Punctuation for the alphabet: ! ? , ' and &amp;.</li>
+      <li>The lead characters cut out on transparent backgrounds, so they can stand in the margins and move.</li>
+      <li>Wide, title-free scenes like Joey's classroom for Dave, Essie Lane and the devotional. The Dave, Essie and Harriet art you just added is tall, so I crop it.</li>
+      <li>Spine and back files for Chronicles of Legends and Growing Up with God. Their 3D books use a plain colour for now.</li>
+      <li>Larger sticker files, and your own drawings to replace the marker, sticky note and branded jersey stickers.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saved=store.get('mkh-motion'); if(saved) motion=saved==='on';
+
+  /* ---------- the client's alphabet ---------- */
+  var G={"0":[279,346,[["M135.5 0C284.2 3.2 314.2 195.4 239.8 295.1C214.1 329.7 186.8 340.4 145.8 346C-48.6 334.4 -45.0 21.0 135.5 0ZM129.4 136C108.2 163.5 104.4 228.7 146.4 232C169.8 203.1 177.8 139.1 129.4 136Z",1]]],"1":[209,351,[["M84.8 2.8C113.3 1.1 170.0 -4.8 193.4 8.2C209.9 40.9 190.7 241.0 207.0 291.8C209.8 300.4 210.2 329.2 204.1 337.3C179.1 353.3 125.1 351.0 94.7 350.7C88.1 348.9 87.4 347.7 82.1 343.5C73.9 323.7 82.9 188.2 84.0 155.0C78.4 161.0 66.8 173.1 59.8 176.6C54.4 179.3 48.1 179.5 42.5 177.1C23.4 169.0 7.5 110.7 0 89.3C10.1 74.3 71.2 7.5 84.8 2.8Z",0]]],"2":[299,359,[["M159.0 0C165.7 0.2 172.3 0.7 178.9 1.3C291.3 12.3 313.0 117.4 242.9 194.2C224.1 214.7 208.5 227.5 186.8 244.4C209.5 241.2 254.3 233.0 274.2 235.5C294.5 249.5 305.1 318.6 295.1 340.4C276.5 351.9 87.7 359.0 56.4 358.9C39.5 333.2 37.0 290.0 36.4 260.0C56.9 239.9 207.1 146.4 147.3 116.3C118.0 117.5 123.3 140.3 116.7 161.1C101.8 170.5 83.9 173.3 66.6 177.2C47.0 165.7 9.8 142.0 0.0 122.3C-0.5 104.9 17.9 73.1 29.6 59.8C66.8 17.5 105.5 4.6 159.0 0Z",0]]],"3":[289,343,[["M72.3 2.9C136.8 -7.0 205.2 9.3 261.4 41.5C273.0 109.5 263.8 129.4 206.6 163.4C396.8 235.2 224.2 395.1 25.3 326.0C14.2 321.2 -0.7 314.1 5.2 298.8C15.1 274.6 26.3 235.5 47.2 219.3C65.0 205.5 144.9 268.8 150.1 223.7C137.5 202.1 105.3 204.4 83.3 204.0C81.5 186.4 79.9 168.7 78.4 151.1C88.8 147.0 99.1 142.8 109.3 138.5C120.2 133.8 136.4 125.7 140.8 114.7C108.4 101.0 68.7 146.5 41.6 136.6C20.4 120.9 12.5 83.2 3.4 59.1C-14.3 11.8 40.3 8.7 72.3 2.9Z",0]]],"4":[323,350,[["M144.1 0C170.9 0.9 197.3 5.8 222.8 9.1C285.4 17.3 285.8 36.7 278.4 93.1C275.2 118.0 274.2 150.5 273.5 176.1C288.3 174.4 301.6 174.5 316.4 174.3C319.4 201.1 331.9 249.8 311.6 269.4C304.2 276.5 286.2 274.8 276.1 274.7C287.1 364.3 260.6 347.8 182.1 350C168.6 346.7 172.6 349.4 163.7 341.0C157.8 325.1 159.2 297.1 158.8 278.6C121.2 280.7 81.2 286.1 42.5 288.7C25.8 266.0 11.5 234.7 0 209.1C15.1 178.8 118.7 8.4 144.1 0ZM159.7 131C151.1 142.7 123.3 176.7 124.0 189C135.5 188.1 149.3 187.5 160.6 186.3C160.7 175.5 161.8 139.4 159.7 131Z",1]]],"5":[281,345,[["M124.4 3.0C186.7 2.1 269.7 -20.1 245.6 71.2C242.9 81.6 242.5 94.7 235.9 103.2C205.7 119.2 133.4 94.7 114.7 114.4C115.1 123.7 113.3 120.2 118.4 126.1C130.4 125.5 143.9 124.9 156.4 124.2C267.1 118.0 323.6 222.1 242.9 304.0C210.1 337.3 160.3 346.6 112.7 344.7C80.8 340.9 41.0 332.3 14.3 313.8C-25.3 286.3 27.8 235.3 48.0 214.1C73.5 232.4 112.6 261.3 142.2 235.1C147.6 223.3 146.9 228.5 144.8 215.7C125.3 188.2 91.2 202.7 66.5 212.5C44.7 207.7 30.9 203.9 9.7 196.8C8.6 164.3 4.8 37.3 15.7 14.1C35.0 3.1 98.9 3.9 124.4 3.0Z",0]]],"6":[273,358,[["M122.7 0.2C149.1 -2.9 247.8 21.3 251.3 50.2C243.1 69.5 215.5 104.4 201.7 121.3C159.7 100.7 156.5 100.1 124.7 135.1C160.2 129.3 192.4 127.1 224.9 146.1C247.3 159.0 263.4 180.5 269.6 205.6C278.7 242.6 268.3 275.1 249.5 306.8C217.4 348.3 162.3 364.2 111.8 355.7C21.7 340.6 -12.4 250.1 4.0 167.9C18.6 95.0 62.6 41.7 122.7 0.2ZM150.3 265.8C170.3 236.7 166.0 209.8 126.3 211.0C107.6 237.0 113.5 268.6 150.3 265.8Z",1]]],"7":[283,342,[["M88.3 3.2C115.8 -0.3 235.1 -2.8 259.3 6.5C274.6 21.2 279.9 82.5 283 105.6C225.6 163.9 178.6 219.2 158.9 300.2C156.1 311.6 149.4 332.7 140.3 340.0C128.2 344.1 113.4 340.7 100.4 339.0C43.1 325.5 32.8 320.4 50.6 258.5C67.3 200.2 101.3 157.5 141.6 114.2C108.9 115.7 54.3 130.5 27.9 126.6C6.3 116.0 -4.7 40.2 1.9 16.9C15.5 4.3 66.7 4.6 88.3 3.2Z",0]]],"8":[277,353,[["M125.4 0.2C225.3 -5.2 308.8 84.2 232.2 166.9C253.8 185.5 267.7 198.2 274.6 227.2C280.1 250.8 275.8 275.7 262.5 296.1C240.2 331.1 207.1 342.7 169.0 351.2C26.8 369.7 -62.2 238.7 52.4 156.7C40.5 144.6 32.2 131.8 28.3 115.3C22.7 92.2 27.0 67.8 40.1 48.0C59.4 18.4 85.8 7.4 118.7 0.6C120.9 0.5 123.2 0.3 125.4 0.2ZM162.8 224.8C156.3 213.1 141.8 208.6 129.8 214.6C121.6 218.7 116.2 227.0 116.0 236.2C115.7 245.4 120.5 254.0 128.5 258.6C136.5 263.2 146.4 263.0 154.2 258.2C165.5 251.1 169.3 236.4 162.8 224.8ZM163.5 105.5C161.1 94.6 150.8 87.5 139.8 89.2C132.0 90.4 125.6 95.7 123.1 103.1C120.5 110.5 122.3 118.7 127.7 124.4C133.1 130.1 141.2 132.3 148.7 130.1C159.4 127.1 165.8 116.3 163.5 105.5Z",1]]],"9":[265,358,[["M106.7 0.9C333.2 -18.0 291.5 267.6 138.6 358C111.1 350.4 95.3 343.8 68.9 332.7C3.3 301.5 43.4 275.3 79.9 236.1L112.1 254.5L141.0 225.6C115.6 229.6 101.8 232.4 76.3 226.1C-14.0 204.0 -23.1 81.3 43.6 28.0C64.8 11.0 80.6 7.1 106.7 0.9ZM125.3 90.0C104.7 114.1 100.9 145.0 138.6 152C165.5 129.9 157.9 100.3 125.3 90.0Z",1]]],"A":[374,393,[["M92.1 0.6C147.9 -2.8 215.5 7.6 268.5 25.6C276.3 81.7 300.3 141.6 317.3 195.0C326.3 223.3 374.7 331.1 373.9 351.3C359.1 373.6 272.3 399.8 245.3 391.3C237.1 388.7 235.3 381.0 232.4 374.4C226.8 356.4 221.3 338.3 215.9 320.2L160.1 320.6C163.1 333.5 166.1 343.0 165.4 356.3C150.4 378.0 76.4 389.0 50.4 385.5C24.2 382.0 39.9 334.8 30.6 320.1C23.3 308.7 12.4 320.4 0.9 303.2C-2.1 281.8 3.1 266.8 6.1 247.6C9.9 222.6 34.3 198.3 37.7 184.8C48.9 140.3 68.1 36.1 92.1 0.6ZM169.4 138C165.3 152.7 144.2 208.7 165.0 217.7C168.2 219.1 177.9 219.7 181.8 220L187.0 216.1C186.8 197.5 174.9 157.2 169.4 138Z",1]]],"B":[387,373,[["M110.2 3.2C172.0 -3.3 336.3 -9.1 325.0 85.9C321.3 117.5 298.5 138.9 275.3 157.3C440.6 168.4 404.5 286.2 282.9 343.9C213.3 370.7 133.7 381.6 60.4 365.3C53.6 347.2 42.7 312.5 42.2 293.0C41.9 282.6 50.2 279.0 58.5 270.9C51.2 226.0 -18.6 60.4 4.7 21.1C24.9 8.8 83.6 5.8 110.2 3.2ZM241 243.8C236.7 224.6 215.9 226.6 200.1 227.5C184.2 231.4 181.2 230.2 182.1 248.7C186.7 258.9 188.2 259.7 197.6 265.8C207.8 266.4 209.8 264.9 219.8 261.3C230.2 255.8 236.0 254.3 241 243.8ZM199 124.9C189.9 105.3 162.8 109.0 144 109.7L156.0 161L185.8 146.2C194.6 137.4 196.9 136.4 199 124.9Z",1]]],"C":[360,367,[["M131.7 0.7C218.5 -6.7 269.1 39.5 305.5 113.4C303.7 115.8 301.7 118.0 299.7 120.2C277.8 144.0 238.5 174.9 205.9 178.4C170.1 182.2 157.1 113.5 130.9 153.7C115.0 178.0 125.6 235.1 153.1 249.0C201.0 271.9 197.1 190.1 236.5 184.3C275.7 177.2 318.4 198.4 352.2 216.5L359.2 225.5C362.5 241.6 354.3 259.2 345.9 272.7C294.8 354.5 161.7 396.7 78.0 342.9C-7.0 288.1 -22.2 144.8 30.9 63.5C56.0 25.1 88.2 9.2 131.7 0.7Z",0]]],"D":[371,393,[["M58.4 2.5C108.0 -5.6 179.4 7.1 227.0 20.8C383.2 65.6 424.3 220.3 290.3 321.5C268.2 338.2 250.2 347.3 225.5 359.8C195.3 384.6 86.5 405.6 52.9 383.9C36.5 363.2 21.6 288.7 37.2 265.3C49.5 259.0 70.3 257.9 84.8 256.3C80.5 240.5 73.0 195.7 64.1 186.9C54.8 191.1 51.2 193.9 41.5 192.8C24.1 181.0 -4.1 46.6 0.5 20.8C13.6 5.2 38.0 5.1 58.4 2.5ZM162 158C168.0 184.0 174.1 212.3 180.8 238C189.7 232.8 202.6 225.7 210.9 220.3C251.7 174.2 200.7 160.1 162 158Z",1]]],"E":[349,373,[["M209.1 0.5C231.7 0.1 265.4 -2.0 285.6 6.1C303.9 27.5 287.5 86.1 273.4 107.9C265.4 120.5 235.4 118.6 221.9 117.9C191.5 116.2 166.1 117.5 136.2 122.3C165.7 132.9 189.1 138.4 219.7 145.7C221.8 163.1 221.7 179.8 221.9 197.4C208.7 208.6 167.7 231.2 146.8 246.8C191.3 238.1 284.1 189.2 303.0 191.0C322.1 204.0 331.2 238.2 339.5 259.4C357.6 305.3 350.7 314.9 309.8 331.7C241.9 358.6 147.7 380.3 74.0 370.6C38.9 366.0 26.0 252.2 31.3 223.1C33.3 212.4 84.1 190.1 95.6 184.5C68.1 176.0 49.2 168.2 24.6 153.3L23.9 151.7C13.3 127.5 -7.0 69.7 2.4 45.1C28.3 17.0 169.3 3.4 209.1 0.5Z",0]]],"F":[297,380,[["M134.5 1.0C167.4 -1.3 263.3 -0.4 290.8 14.2C306.2 35.1 289.7 108.4 273.7 128.5C257.3 137.1 183.1 124.3 148.2 125.9L156.0 172.3C181.5 165.3 231.0 144.5 238.0 178.6C253.8 255.6 247.3 249.5 180.1 263.9C183.0 273.8 188.7 288.4 192.4 298.5C199.7 314.8 208.6 327.7 205.3 343.9C188.1 364.9 115.0 386.8 90.4 377.9C62.8 352.0 -15.5 78.3 2.7 27.3C8.7 10.6 106.9 3.2 134.5 1.0Z",0]]],"G":[340,400,[["M163.6 0.0C184.5 -0.2 205.4 2.5 225.5 8.3C275.7 22.5 314.6 50.3 340 96.0C318.5 131.5 292.1 152.6 256.3 172.4C275.5 174.6 307.8 176.3 322.7 186.9C331.1 205.6 334.5 365.3 329.0 388.0C310.8 402.9 273.4 400.1 250.6 399.0C214.2 396.4 204.0 402.0 200.2 365.9C185.0 364.1 162.3 375.0 147.8 374.8C-14.6 373.1 -36.2 158.5 49.2 57.3C84.5 15.6 115.9 5.0 163.6 0.0ZM169.4 125C99.4 166.9 117.6 295.4 198.0 258.3L200.7 253.6C190.8 248.9 184.2 251.6 171.7 252.7L160.7 251.5C150.1 233.6 147.5 190.0 161.8 172.7C176.4 166.6 218.8 170.5 237 171.4C215.5 143.5 208.0 126.0 169.4 125Z",1]]],"H":[380,382,[["M234.7 2.2C358.3 -12.6 323.4 48.5 321.3 138.0C325.4 137.3 329.6 136.6 333.8 136.0C348.6 133.9 351.1 133.7 361.4 141.5C370.7 160.3 388.4 227.0 375.3 244.0C364.3 250.0 345.2 250.9 332.1 252.2C337.0 273.5 352.0 329.0 347.9 348.4C331.2 369.9 262.6 379.5 236.6 371.6C224.6 362.1 214.0 291.3 209.3 270.5L173.4 278.5C177.8 297.2 182.7 315.6 187.0 334.4C197.7 381.5 121.8 381.7 88.1 382C73.1 358.8 72.6 324.0 60.1 312.6L58.2 313.0C42.9 316.3 42.1 317.7 31.5 310.9C21.1 292.7 4.4 240.0 6.3 219.7C14.1 209.9 21.7 208.6 33.6 204.2C22.6 169.0 -7.0 95.5 1.5 60.5C8.0 33.4 97.9 12.8 122.3 21.4C137.3 36.8 145.4 146.1 149.4 172.4L190.3 161.7C183.5 130.6 158.7 53.2 173.2 24.6C182.1 7.1 216.0 4.6 234.7 2.2Z",0]]],"I":[232,379,[["M59.5 1.2C78.8 -1.2 111.3 0.5 131.2 1.8C183.5 4.9 177.3 67.2 169.8 102.9C161.5 110.5 158.8 109.0 146.7 111.6C141.6 126.7 160.6 215.8 164.5 237.0C170.9 236.8 202.2 235.8 205.1 237.4C227.8 249.5 235.7 319.1 230.3 339.3C218.7 353.5 178.3 359.2 158.9 363.4C129.2 369.3 64.1 384.4 37.3 376.9C18.5 353.0 7.3 290.4 20.1 261.5C31.2 251.5 30.1 254.2 46.3 250.5C44.1 224.0 42.2 127.4 35.2 110.1C11.8 104.2 10.1 98.2 5.8 74.5C-6.9 4.6 -2.6 7.3 59.5 1.2Z",0]]],"J":[269,404,[["M172.2 2.1C185.4 0.3 228.0 -4.1 233.4 9.8C262.9 87.0 277.0 194.5 264.3 276.4C245.3 399.0 92.8 457.3 19.8 340.9C6.4 309.3 -9.3 252.2 6.9 220.6C18.4 198.5 105.5 218.2 120.5 232.1C126.1 237.2 124.5 255.9 124.3 263.1C130.0 270.3 127.0 268.1 137.3 270.2C173.3 255.0 153.7 183.5 146.8 155.3C135.8 161.1 128.6 165.7 116.2 167.4C89.1 155.6 78.1 56.5 87.9 30.2C108.5 7.0 142.4 5.9 172.2 2.1Z",0]]],"K":[338,368,[["M53.0 0.1C183.6 -2.5 152.1 24.6 147.6 125.4C170.1 88.5 190.0 49.7 218.5 16.8C270.4 36.0 302.0 57.5 338 100.7C310.6 133.2 259.0 175.4 226.5 201.7C257.2 211.4 313.8 215.1 331.6 234.5C336.1 244.5 334.3 248.1 332.1 259.2C321.8 299.6 310.3 370.1 252.2 345.3C219.3 331.2 188.7 314.3 157.3 297.2C160.7 313.2 163.1 328.3 165.6 344.4C160.3 346.8 154.9 349.0 149.4 351.1C124.8 360.5 68.5 375.0 44.5 364.0C12.7 332.2 -11.8 62.6 6.0 9.6C8.7 1.7 45.0 0.6 53.0 0.1Z",0]]],"L":[298,377,[["M62.5 0.8C88.3 -1.3 132.5 -0.4 154.1 15.7C163.4 28.9 153.9 90.9 152.1 111.2C148.4 150.7 146.6 190.3 146.6 230.0C170.8 219.8 225.9 196.7 250.1 200.7C271.5 215.5 309.9 310.8 294.4 333.0C282.7 340.1 264.7 341.5 250.8 343.6C213.5 349.9 77.0 378.7 50.6 376.9C43.0 372.5 42.4 371.7 38.4 362.7C18.4 317.4 -9.5 52.6 3.2 16.9C16.7 2.6 42.4 2.9 62.5 0.8Z",0]]],"M":[413,378,[["M250.0 0.2C271.8 -0.8 388.7 0.2 390.8 21.6C395.9 74.8 423.2 300.3 408.8 339.4C390.7 354.9 318.5 363.3 298.9 349.9C276.4 334.5 278.5 268.9 272.2 240.6C268.4 261.9 266.3 281.6 263.8 303.1C244.0 307.0 228.9 308.5 208.9 310.4C195.8 291.0 181.7 267.2 169.1 247.1C179.8 278.3 189.2 312.2 198.5 344.0C192.0 365.5 117.5 376.7 96.3 378C91.1 375.4 88.3 372.6 84.9 368.0C59.0 333.5 -6.1 100.5 0.4 63.1C1.3 58.4 6.4 54.0 10.2 51.4C30.1 38.4 104.1 11.9 126.3 18.1C163.6 28.4 188.0 99.2 204.6 130.6C205.8 98.6 203.5 31.5 223.5 7.4C228.2 1.6 242.4 1.0 250.0 0.2Z",0]]],"N":[367,363,[["M225.3 2.3C251.5 0.0 311.2 -4.3 333.8 11.6C345.3 19.7 342.4 49.2 342.0 63.4C339.5 154.5 360.6 245.7 367 334.3C324.8 351.7 288.5 355.2 243.9 355.0C221.5 331.2 188.6 279.2 169.8 250.3C176.9 268.8 199.8 320.4 193.3 336.8C175.6 354.8 104.9 372.1 82.6 357.4C61.7 297.6 -7.4 95.2 0.6 46.0C14.5 23.4 118.2 -4.3 127.6 5.7C160.8 41.8 200.5 128.9 225.5 174.6C218.1 139.9 192.0 42.3 202.4 13.7C212.3 3.3 209.6 6.3 225.3 2.3Z",0]]],"O":[332,382,[["M130.0 0.8C166.6 -1.5 204.0 0.3 235.9 19.6C366.6 98.5 370.7 338.3 206.1 380.7C-28.9 405.7 -74.7 48.4 130.0 0.8ZM151.7 153C123.8 185.4 133.4 246.0 176.7 257C205.2 223.5 202.9 159.9 151.7 153Z",1]]],"P":[331,378,[["M99.9 2.9C181.2 -9.7 301.1 16.9 326.3 108.0C335.5 140.9 331 176.1 313.8 205.7C285.9 254.4 239.1 274.1 188.1 288.0C192.5 301.9 201.2 321.7 206.8 335.6C205.0 340.0 200.9 346.6 195.7 349.4C171.3 362.7 120.9 380.8 93.6 377.6C86.4 376.7 81.7 367.9 79.2 362.8C52.1 307.1 -13.2 77.3 2.3 27.8C19.9 7.3 73.1 5.8 99.9 2.9ZM190.2 181.3C225.1 136.6 181.7 123.1 142 124.0L158.0 200C168.9 194.1 180.1 188.5 190.2 181.3Z",1]]],"Q":[332,413,[["M133.1 0.4C307.3 -10.3 370.3 167.1 297.3 302.6C304.6 308.8 328.2 328.4 331.0 335.8C340.4 361.1 278.6 405.7 262.0 412.9C249.3 412.8 254.4 414.4 242.6 403.8C234.1 392.7 225.1 377.7 217.5 365.6C215.1 366.2 212.8 366.8 210.4 367.4C-23.6 425.5 -80.8 48.9 133.1 0.4ZM155.0 147C126.0 173.6 124.3 242.2 166.6 248C173.7 230.1 169.2 236.7 183.2 224.5C209.3 201.6 188.5 150.9 155.0 147Z",1]]],"R":[356,372,[["M113.9 1.2C137.8 -0.6 161.9 -0.3 185.8 2.2C235.5 7.7 288.6 22.4 320.8 63.5C338.6 85.9 346.5 114.6 342.7 143.0C336.4 189.2 307.5 213.9 273.3 239.9C292.2 246.1 346.5 255.7 355.9 266.0C357.2 298.7 338.4 347.2 307.0 362.1C288.3 371 270.4 361.8 252.6 354.7C222.1 337.7 208.8 324.7 184.9 300.4C188.9 313.0 195.1 326.7 192.8 339.0C180.1 359.2 110.5 376.0 86.5 371.1C79.9 369.7 72.8 358.0 70.5 352.0C48.2 293.8 -15.0 74.0 3.2 25.1C19.7 5.6 86.3 3.8 113.9 1.2ZM146 122C149.3 149.6 153.7 170.7 159.5 198C169.4 192.5 182.7 185.6 191.8 179.6C232.0 135.2 183.6 122.7 146 122Z",1]]],"S":[322,355,[["M148.7 0.7C182.4 -3.6 324.5 10.0 305.8 66.3C300.6 81.8 278.1 135.6 264.3 142.3C235.0 156.3 192.4 108.4 159.2 126.3C169.6 146.9 322.3 174.0 321.9 240.4C321.5 322.0 234.9 350.7 168.3 355C165.3 354.9 162.3 354.9 159.3 354.8C53.4 352.8 -43.9 299.1 71.4 204.0C92.5 215.2 140.1 253.4 163.7 233.9C140.7 210.7 3.6 194.9 0.1 118.0C-3.6 34.9 82.4 8.8 148.7 0.7Z",0]]],"T":[332,371,[["M195.1 1.9C221.5 0.3 297.2 -3.3 318.4 7.3C333.3 28.5 338.0 105.9 321.7 125.4C304.8 132.0 251.4 133.0 230.4 134.2C237.8 165.3 282.3 315.8 274.8 330.7C252.0 351.9 197.3 363.5 166.4 370.7C154.7 371.0 153.0 371.6 142.3 367.7C117.0 341.8 111.8 192.3 111.6 152.7C89.0 156.8 47.1 175.1 29.5 168.1C12.4 150.1 -10.0 56.6 4.9 35.2C36.4 13.4 155.2 5.0 195.1 1.9Z",0]]],"U":[335,364,[["M262.8 2.0C276.7 0.7 290.7 -1.6 304.1 1.6C332.9 22.1 336.1 153.6 334.7 190.6C332.9 255.4 303.9 341.6 231.7 358.3C87.9 391.5 45.7 272.7 14.5 165.4C7.7 133.6 1.9 87.8 0.0 55.4C-2.5 12.4 112.8 5.3 134.8 27.4C146.2 45.1 142.3 84.1 144.8 103.0C149.6 138.8 143.0 233.6 195.0 231.8C226.1 218.8 216.3 158.8 208.0 132.9C198.2 131.4 197.3 131.5 188.7 126.9C176.7 108.6 163.1 52.9 177.6 33.9C191.6 15.7 240.6 5.8 262.8 2.0Z",0]]],"V":[355,356,[["M205.8 0.7C241.9 -2.0 330.0 1.6 354.9 31.9C355.5 59.7 294.7 297.2 282.0 325.4C254.8 349.6 185.0 355.9 148.5 356C126.1 324.5 99.7 274.1 80.5 239.3C61.3 203.8 0.2 93.2 0 59.5C10.5 30.2 100.8 -0.9 129.5 5.6C145.2 18.5 183.2 158.2 191.4 185.4C194.0 154.6 193.1 16.5 205.8 0.7Z",0]]],"W":[407,359,[["M111.8 0.9C123.6 -0.1 125.7 -1.0 136.5 2.8C150.3 15.1 162.6 154.9 166.2 183.1C177.7 114.9 159.3 91.5 239.4 90.9C248.7 109.6 262.0 149.1 271.7 171.7C269.3 144.2 255.8 41.6 268.8 24.6C279.9 19.9 290.1 18.9 302.0 19.1C327.6 19.8 386.4 25.8 403.8 45.9C416.4 60.5 387.5 249.6 383.7 282.2C382.3 300.1 383.7 317.8 370.0 329.9C348.6 348.8 295.6 342.9 266.5 341.4C250.6 315.0 240.9 292.2 228.5 264.0L215.1 343.9C180.0 355.3 143.2 360.3 106.2 358.7C62.0 283.9 27.8 148.8 1.5 65.3C-13.0 18.8 77.7 6.9 111.8 0.9Z",0]]],"X":[367,374,[["M179.1 97.1C192.7 74.6 221.4 23.8 239.0 7.4C266.3 -18.0 349.4 74.0 362.6 94.0C344.2 116.6 291.2 165.1 267.2 190.4C300.5 220.3 340.6 254.3 367 289.7C340.3 321.7 294.4 352.8 258.6 373.9C230.7 375.8 195.0 304.6 182.1 283.0C175.3 294.1 132.7 368.6 120.9 369.1C93.6 370.2 18.2 318.7 11.5 291.6C18.0 267.4 76.1 212.1 95.6 192.6C-16.1 93.1 -51.0 81.0 107.5 0C126.0 4.8 166.2 76.4 179.1 97.1Z",0]]],"Y":[366,377,[["M219.2 0.4C250.1 -2.2 349.7 7.5 365.9 38.2C367.4 73.6 277.0 296.2 255.5 333.4C249.1 345.2 236.8 373.6 222.5 376.3C198.5 380.8 118.4 362.3 111.8 335.5C108.4 321.8 132.5 286.8 141.5 272.1L158.6 241.8C106.1 219.8 6.3 140.0 0.0 71.0C-2.5 43.0 102.4 1.7 132.3 6.1C146.9 14.3 182.2 114.4 195.9 141.5C199.1 118.7 211.0 13.7 219.2 0.4Z",0]]],"Z":[308,361,[["M155.9 1.5C296.2 -0.1 302.9 -17.4 307.3 124.7C289.0 147.6 207.7 216.5 182.8 236.5C206.3 233.9 268.2 225.1 287.1 235.0C303.5 255.5 315.6 326.9 302.2 350.2C284.2 359.8 179.6 358.2 149.9 360.0C45.2 361.7 30.7 371.8 28.8 251.3C47.4 225.3 129.7 152.2 155.9 128.1C127.5 131.0 53.0 148.2 32.3 138.9C20.7 127.6 6.8 74.3 1.8 57.3C-16.9 -6.8 112.4 3.8 155.9 1.5Z",0]]],"a":[320,340,[["M135.3 3.4C292.5 -20.3 294.8 82.8 304.6 204.2C307.3 238.9 314.2 279.0 320 313.7C315.1 315.7 310.2 317.6 305.2 319.3C285.1 326.3 224.4 343.2 202.9 335.2C198.1 333.4 194.5 317.4 193.0 311.5C177.6 312.9 154.2 334.4 128.6 338.1C91.0 343.7 65.4 336.4 34.2 315.9C15.3 297.6 4.3 282.5 0.8 255.5C-2.3 232.8 3.9 209.7 18.3 191.8C42.0 161.8 80.6 150.2 117.3 145.6C140.7 142.6 161.9 164.9 175.7 152.2C171.4 81.8 91.6 129.0 54.9 145.2C10.0 100.6 -37.5 30.6 56.2 16.7C83.1 12.8 107.1 6.5 135.3 3.4ZM181.6 228.0C172.7 212.3 156.0 209.3 139.3 210.1C132.6 219.6 130.6 221.5 131.0 233.0C141.2 253.5 154.8 250.3 174.3 245.0C183.4 234.9 182.0 239.5 181.6 228.0Z",1]]],"b":[348,383,[["M82.3 1.6C95.2 0.6 117.6 -2.7 127.7 4.7C148.8 20.4 147.9 92.6 150.3 120.4C214.4 51.3 313.7 88.5 338.6 171.6C361.6 248.1 344.6 341.3 260.6 368.2C229.4 371.5 214.6 362.5 185.8 351.1C174.5 354.8 189.6 356.1 179.7 371.8C156.8 383.3 88.2 383.8 61.1 382.4C49.6 342.1 40.6 265.9 31.9 221.3C20.5 162.7 11.9 98.7 1.0 39.6C0.1 34.7 -1.2 23.6 2.2 20.3C18.0 5.5 61.6 3.6 82.3 1.6ZM192.2 199C161.4 224.4 150.2 257.9 200.6 269C210.0 266.1 215.2 264.5 220.0 255.4C225.5 245.2 226.5 233.1 222.7 222.1C217.3 205.7 208.7 199.9 192.2 199Z",1]]],"c":[311,299,[["M125.1 0.3C190.1 -3.8 236.8 33.5 261.9 90.8C248.7 105.7 211.8 135.9 192.1 141.3C159.4 150.3 155.8 127.9 133.6 115.7C97.2 121.5 109.4 215.1 152.3 201.8C174.3 195.0 172.9 185.7 179.5 168.4C198.3 119.1 286.3 162.8 308.5 182.5L311 184.6C308.2 199.5 302.4 213.6 293.8 226.1C249.4 291.8 122.5 325.3 62.2 273.9C-37.0 189.4 -18.5 22.0 125.1 0.3Z",0]]],"d":[326,381,[["M229.3 0.3C246.0 0.1 262.3 -2.1 274.6 9.0C279.7 24.7 327.1 343.2 325.9 350.0C325.0 355.2 323.0 357.4 318.5 360.0C298.7 371.4 227.7 385.3 206.4 379.7C198.7 372.8 198.4 363.0 196.3 352.2C161.3 375.6 147.8 381.6 105.1 380.7C100.9 380.2 96.8 379.4 92.8 378.4C-50.5 345.3 -26.4 90.1 155.5 141.7C146.8 100.9 134.7 60.6 127.7 19.3C156.5 5.7 197.5 2.8 229.3 0.3ZM136.0 228C111.5 260.0 129.9 289.9 171.0 280.0L181.5 272.5C185.8 243.7 160.2 231.7 136.0 228Z",1]]],"e":[298,299,[["M118.4 1.1C157.6 -1.1 167.6 -1.0 203.4 10.9C267.9 32.3 322.2 144.8 224.8 163.6C211.1 166.3 139.3 185.3 134.1 191.9C141.5 199.9 170.3 201.0 179.7 196.8C255.1 163.3 254.2 154.6 297.9 237.7C298.1 241.8 297.6 247.6 297.4 251.8C287.7 267.3 280.8 266.1 265.5 272.9C169.2 316.2 29.9 316.4 4.6 187.7C-13.3 95.6 20.0 21.9 118.4 1.1ZM136.1 94.9C126.2 102.6 117.4 109.9 118.0 123.5L122.9 129C132.0 128.7 132.2 128.6 141.0 126.1C153.2 122.0 155.3 123.6 162 114.5C159.1 99.7 149.7 98.5 136.1 94.9Z",1]]],"f":[254,389,[["M119.8 0.0C187.3 -0.1 231.4 29.6 254 93.0C236.5 110.5 186.3 157.4 160.5 150.9C150.6 140.3 154.0 137.5 148.4 120.8C140.3 114.0 144.2 115.6 133.8 114.2L130.5 118.2C126.4 140.9 137.4 168.8 144.7 190.8C239.2 167.4 238.5 172.5 236.3 269.8L178.9 283.4L189.3 311.7C195.1 326.5 205.6 347.7 202.3 362.9C184.9 378.6 109.2 394.8 86.0 386.9C77.5 384.0 64.4 327.2 60.5 314.0C50.0 317.0 36.9 321.5 27.2 318.7C11.0 293.9 -7.7 257.9 3.3 227.9C10.6 218.3 19.2 217.8 31.4 214.7C2.5 112.7 -18.0 15.0 119.8 0.0Z",0]]],"g":[317,391,[["M173.8 0.4C215.8 -1.4 257.7 2.6 298.5 12.5C312.4 118.1 332.9 277.9 296.4 381.5C253.3 392.9 76.4 400.4 52.9 364.9C50.6 344.5 62.9 317.3 70.4 297.8C72.8 293.6 76.6 288.3 79.4 284.2C98.4 273.7 157.7 291.9 189.6 294.2C192.1 279.9 192.8 262.2 193.8 247.5C182.9 255.1 174.9 260.1 162.2 264.7C133.3 275.2 101.4 273.6 73.7 260.1C-21.1 215.0 -29.1 48.8 77.3 12.2C126.1 -4.5 148.2 24.8 168.9 24.6C169.7 13.2 169.8 11.0 173.8 0.4ZM138.4 110C116.5 138.9 126.0 182.1 167.7 171.3C196.7 140.4 174.1 111.9 138.4 110Z",1]]],"h":[336,382,[["M90.6 1.4C100.3 0.5 119.9 -2.4 126.1 4.1C145.2 24.3 139.6 91.6 143.6 125.6C169.7 100.6 182.2 95.9 218.6 93.7C339.2 86.6 336.5 278.1 335.8 360.1C313.3 369.8 243.7 392.2 228.6 370.9C217.7 355.6 214.4 292.7 211.8 271.3C210.7 265.3 209.3 259.3 207.9 253.4C204.2 238.5 202.0 230.6 188.2 222.2C178.0 220.7 177.6 220.5 168.7 225.1C147.7 251.7 181.6 318.2 180.2 355.7C170.1 373.7 81.6 388.5 62.2 379.0C38.3 345.7 1.0 72.2 0 20.6C32.0 7.2 56.6 5.2 90.6 1.4Z",0]]],"i":[189,372,[["M110.3 116.6C122.1 115.4 132.9 113.2 143.9 117.4C155.2 129.2 186.6 323.6 189 350.6C162.7 360.2 138.5 364.4 111.2 369.0C93.7 371.3 77.2 375.0 61.2 367.3C55.5 358.0 25.0 158.0 27.1 144.3C42.9 125.6 85.8 120.7 110.3 116.6Z",0],["M76.5 0.0C186.3 -3.5 188.7 95.4 85.5 112.9C-19.4 116.0 -33.9 17.8 76.5 0.0Z",0]]],"j":[264,345,[["M212.4 0.0C249.9 -1.5 241.8 39.3 249.0 70.2C281.4 209.5 275.9 381.9 80.4 338.0C46.5 330.4 24.0 298.7 8.7 267.6C4.5 254.2 1.8 240.5 0.4 226.6C-5.2 166.8 41.7 158.1 89.3 168.1C152.4 181.3 126.4 182.2 117.3 230.0C115.8 237.3 117.8 238.7 122.2 243.6C191.4 252.1 101.0 54.3 116.1 22.8C134.4 7.1 187 2.7 212.4 0.0Z",0]]],"k":[318,372,[["M78.8 1.7C103.1 -0.6 115.1 -0.2 139.0 0.9C143.4 52.9 142.8 107.0 146.3 160.1C160.8 137.1 180.6 102.3 198.8 83.8C226.8 55.3 289.5 118.7 307.6 139.1C284.2 166.7 256.9 191.6 230.6 216.5C306.3 258.3 353.1 243.9 284.8 330.3C274.7 342.8 265.9 358.2 249.8 359.7C224.1 362.1 185.1 319.0 164.9 300.2C168.5 319.0 170.3 332.6 172.2 351.7C151.5 359.4 57.5 386.6 50.2 361.6C34.0 306.1 -12.1 66.4 2.9 21.2C19.8 6.8 56.0 4.8 78.8 1.7Z",0]]],"l":[203,366,[["M75.9 2.8C87.7 1.7 150.5 -6.8 151.5 12.5C156.3 105.8 157.2 206.4 195.3 293.5C200.2 304.8 206.0 317.5 201.0 329.5C186.2 344.7 147.3 352.1 125.8 357.7C103.3 362.3 77.2 370.2 55.7 363.2C28.9 339.0 -11.0 57.0 2.8 22.4C19.9 8.2 53.1 6.2 75.9 2.8Z",0]]],"m":[436,305,[["M237.7 47.4C276.0 -4.4 359.3 -19.6 401.9 31.6C446.6 85.3 436.6 212.8 430.6 280.1C413.3 286.7 360.7 296.8 344.3 296.2C287.7 294.2 336.6 185.9 300.3 146.2L294.4 146.1C287.5 153.3 287.7 159.1 286.0 169.1C284.6 197.3 286.0 226.4 286.8 254.6C269.1 258.3 241.6 264.6 224.0 261.9C166.1 253.0 216.9 167.7 165.7 157.4L160.4 161.2C142.6 230.5 245.3 292.5 91.2 304.3C79.2 305.2 73.2 306.4 63.5 298.6C44.6 240.8 39.0 172.2 17.3 114.1C11.6 98.8 -2.9 55.8 0.5 42.6C22.3 20.2 74.4 9.7 105.4 2.1C137.9 0.0 123.7 21.5 133.6 38.1C165.3 41.5 178.5 -6.7 237.7 47.4Z",0]]],"n":[322,300,[["M93.4 1.5C96.8 1.0 100.3 0.6 103.8 0.3C114.9 -0.5 118.3 0.0 126.5 7.0C135.4 21.2 126.0 25.9 133.5 36.6C156.6 27.0 171.5 10.7 198.1 8.9C323.5 0.4 322.6 184.1 321.8 273.8C193.1 329.4 210.3 270.0 196.4 172.4C195.6 169.3 194.7 166.2 193.7 163.2C188.7 147.7 176.2 128.9 158.0 137.7C142.8 162.7 167.4 242.6 174.5 273.5C135.8 291.0 100.2 297.6 58.3 300C38.6 250.5 3.1 77.9 0 28.6C25.1 17.7 66.7 7.6 93.4 1.5Z",0]]],"o":[298,299,[["M120.7 2.7C201.2 -12.8 279.2 39.7 295.1 120.5C311.0 201.2 258.9 279.7 178.4 296.0C97.6 312.4 18.8 259.6 2.8 178.4C-13.1 97.2 39.7 18.4 120.7 2.7ZM138.9 111C115.3 139.9 117.5 191.7 161.1 196C185.4 166.9 184.5 116.7 138.9 111Z",1]]],"p":[319,382,[["M90.7 1.4C102.6 0.1 108.2 -1.3 119.8 2.0C127.8 11.5 125.9 14.2 128.2 28.0C140.8 26.7 154.0 18.1 165.3 12.1C213.7 -14.1 284.9 18.7 305.3 67.9C349.2 173.4 283.6 301.7 158.0 251.1L166.4 286.0C171.3 300.6 193.3 352.6 174.3 361.6C147.9 374.1 104.4 383.0 74.9 381.9C70.5 381.7 62.9 378.4 61.7 373.9C36.8 321.0 -8.8 70.0 1.4 29.2C16.7 14.5 68.2 6.3 90.7 1.4ZM162.6 108C129.2 136.9 134.7 159.6 177.2 172C206.9 148.6 204.0 109.0 162.6 108Z",1]]],"q":[343,384,[["M176.7 0.2C212.3 -1.2 265.2 4.7 299.4 14.3C307.0 70.2 309.4 133.1 317.3 191.3C324.8 247.1 337.2 307.8 343 361.7C317.3 373.3 238.4 393.2 214.4 379.1C205.2 362.7 202.4 326.5 200.1 306.5C197.7 290.8 196.1 273.0 194.3 257.1C143.3 306.4 62.5 285.0 26.7 228.4C-22.7 150.2 -7.6 9.6 106.7 8.5C132.9 8.3 147.1 21.9 168.9 27.0C170.0 15.5 169.6 9.5 176.7 0.2ZM135.7 112C117.5 144.1 127.0 189.7 170.0 175.2C199.1 144.5 170.1 112.6 135.7 112Z",1]]],"r":[283,307,[["M209.1 0.3C310.8 -6.3 281.2 77.7 271.1 149.0C248.0 155.6 185.4 171.1 169.3 149.6C168.6 139.9 169.4 134.7 163.6 127.7L156.1 133.7C141.6 162.9 171.1 242.7 178.3 281.2C148.9 294.1 125.5 300.0 94.4 305.3C80.9 306.6 70.8 309.1 58.8 303.4C37.2 276.5 3.5 78.3 0 37.3C22.6 27.4 98.5 2.9 121.4 9.5C129.3 18.5 128.8 28.3 132.2 41.9C156.9 14.1 172.6 6.0 209.1 0.3Z",0]]],"s":[285,294,[["M137.1 0.2C137.8 0.1 138.6 0.0 139.4 0C233.8 5.8 328.6 -2.9 236.2 117.3C233.2 121.3 154.9 102.2 137.4 101.1C180.1 128.1 279.9 141.6 284.8 203.8C289.9 268.8 182.5 291.3 138.7 293.9C106.4 294.7 39.9 290.1 15.4 268.1C-10.3 244.8 26.5 189.3 45.6 169.4C66.6 176.7 107.2 193.5 128.9 189.2C121.2 182.6 107.5 178.6 97.9 175.3C-63.3 118.1 -7.8 13.8 137.1 0.2Z",0]]],"t":[257,367,[["M102.9 2.1C119.0 0.6 137.7 -2.9 151.4 4.9C164.8 20.6 158.4 49.3 156.7 71.2C251.2 59.8 244.2 81.9 234.8 167.9C209.2 170.5 181.7 170.7 156.0 171.5C156.9 191.3 155.2 224.5 168.1 238.2C190.6 237.1 189.6 214.2 217.8 222.3C238.7 239.8 250.7 287.7 257 314.2L237.6 332.4C196.4 362.5 127.9 385.7 85.8 345.4C45.2 306.7 47.3 234.4 46.1 182.4C34.6 183.9 25.0 186.4 14.5 182.5C3.7 166.7 -6.4 106.3 5.0 90.4C15.7 83.4 30.1 83.0 43.0 81.6C36.9 12.5 34.0 12.3 102.9 2.1Z",0]]],"u":[316,291,[["M239.5 1.9C257.9 0.2 268.2 -3.8 282.0 9.4C290.4 44.5 315.4 228.9 316 261.9C304.6 278.6 217.5 295.9 200.5 285.5C194.0 276.1 194.3 266.1 193.0 254.5C126.9 314.8 51.7 299.5 19.5 214.4L18.8 211.9C8.7 174.0 -10.9 58.9 7.7 26.5C20.0 16.0 91.8 9.4 107.0 12.9C141.7 20.9 107.2 165.4 157.0 168.4C189.7 154.2 169.8 98.1 162.5 68.9C147.0 6.5 179.0 10.1 239.5 1.9Z",0]]],"v":[307,289,[["M103.7 0.4C111.5 -0.4 111.6 0.0 118.8 2.1C131.7 15.1 156.6 130.6 164.2 159.4C165.9 133.3 171.7 21.9 183.4 6.4C207.9 -4.2 287.7 12.5 306.6 32.4C311.3 51.4 272.4 170.4 263.7 198.9C257.1 221.7 247.2 248.8 239.6 271.7C198.0 284.2 156.9 290.4 113.4 288.7C88.4 256.5 -15.2 66.3 1.8 35.4C21.4 17.2 76.8 4.4 103.7 0.4Z",0]]],"w":[386,297,[["M99.6 0.3C109.1 -0.3 108.6 -0.4 117.2 3.7C130.6 20.2 140.8 120.3 144.6 145.8C149.8 117.2 156.9 86.4 163.0 57.7C187.5 54.5 200.6 53.6 225.2 53.1C235.8 78.7 246.7 107.1 259.3 131.4C258.8 107.7 247.8 20.8 263.3 6.2C290.2 -0.7 367.4 8.3 385.5 31.0C389.3 61.6 368.7 183.6 363.1 221.7C358.1 263.3 354.4 283.1 304.5 282.5C285.0 282.3 265.0 281.2 245.5 280.5C234.4 262.5 218.2 228.4 208.0 208.6L193.6 281.1C161.7 293.1 117.5 296.6 83.6 297C62.8 260.9 -14.7 65.2 2.4 33.7C22.7 14.7 72.2 4.8 99.6 0.3Z",0]]],"x":[319,307,[["M204.9 0.0C233.0 -0.9 271.5 24.7 293.1 40.7C334.3 71.1 258.9 126.1 234.1 151.7C267.0 178.2 291.8 198.3 319 230.7C292.2 262.2 249.2 287.9 212.9 307C193.5 289.2 171.2 256.3 155.0 234.0C138.9 256.1 122.4 277.9 105.5 299.3C79.7 310.6 20.1 254.0 3.7 235.1C22.7 207.9 52.4 179.4 75.8 155.6C53.8 138.3 18.1 112.1 3.6 88.8C-18.8 52.4 68.4 10.9 93.5 0.1C117.8 22.7 130.4 51.5 152.3 73.3C169.4 48.7 186.3 23.5 204.9 0.0Z",0]]],"y":[326,375,[["M199.2 0C202.9 0.0 206.7 0.0 210.4 0.2C239.7 1.2 304.7 9.9 324.6 31.2C338.7 70.0 236.1 343.8 194.7 373.6C174.4 379.3 144.2 365.5 124.6 358.4C52.7 332.4 57.4 316.9 92.2 263.4C113.3 224.5 109.2 246.7 141.7 228.2L143.7 220.8C129.7 213.4 102.1 200.1 88.1 190.4C58.6 170.1 -2.6 93.2 0.0 56.4C1.5 36.9 88.3 -1.0 109.9 5.9C138.7 15.3 141.4 59.7 154.0 83.8C160.7 97.4 168.2 112.7 175.2 125.9C180.7 99.0 188.0 14.3 199.2 0Z",0]]],"z":[289,295,[["M95.9 1.9C132.1 -1.5 227.4 -0.1 261.8 4.6C267.6 32.1 271.7 76.6 273.3 104.7C242.6 133.0 188.4 169.0 152.7 193.4C176.8 189.2 203.5 183.8 226.9 178.7C274.2 168.3 286.4 189.4 287.7 233.2C288.1 248.7 291.4 261.6 285.4 277.0C271.0 291.8 226.3 289.2 202.2 290.3C150.8 292.3 98.2 296.0 46.9 294.7C30.9 264.8 24.7 231.1 23.9 197.5C49.8 170.3 105.4 129.3 136.7 104.9C106.4 109.0 65.2 119.2 35.9 114.1C9.0 109.4 -4.7 38.3 1.4 17.6C17.4 0.8 69.7 3.2 95.9 1.9Z",0]]],".":[159,113,[["M68.8 0.2C176.6 -5.4 190.7 87.7 94.9 111.6C-4.3 126.0 -45.1 21.8 68.8 0.2Z",0]]]};
+  var NS='http://www.w3.org/2000/svg', CAP=375, XH=300, PAD=40, BASE=PAD+415, H=BASE+95+PAD, TRACK=8;
+  function drop(c,g){ return 'gpqyj'.indexOf(c)>-1 ? g[1]-XH : c==='Q'?38 : c==='J'?28 : 0 }
+  function el(n,a){var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e}
+  function letter(host){
+    var text=host.dataset.t||'', fills=(host.dataset.fills||'').split('|').filter(Boolean), n=0;
+    host.textContent=''; host.setAttribute('role','img'); host.setAttribute('aria-label',text);
+    text.split(/\s+/).filter(Boolean).forEach(function(word,wi){
+      var x=0, items=[];
+      word.split('').forEach(function(c){
+        var g=G[c], sc=1, y;
+        if(c==="'"||c==='’'){ g=G['.']; sc=.62; y=BASE-CAP+6 }
+        else if(!g) return;
+        else y=BASE-g[1]+drop(c,g);
+        var i=n++, rot=((i*37)%7-3)*.9;
+        items.push({g:g,x:x,y:y+((i*53)%5-2)*3,sc:sc,rot:rot,i:i});
+        x+=g[0]*sc+TRACK;
+      });
+      if(!items.length) return;
+      var W=x-TRACK, svg=el('svg',{viewBox:(-PAD)+' 0 '+(W+2*PAD)+' '+H,'aria-hidden':'true',focusable:'false'});
+      svg.style.width=((W+2*PAD)/CAP).toFixed(3)+'em';
+      ['k','w','f'].forEach(function(layer){
+        var grp=el('g',{class:layer}); if(layer==='k') grp.setAttribute('transform','translate(0 10)');
+        if(layer==='f' && fills.length) grp.style.setProperty('--lf',fills[wi%fills.length]);
+        items.forEach(function(it){
+          var pos=el('g',{transform:'translate('+it.x.toFixed(1)+' '+it.y.toFixed(1)+') rotate('+it.rot.toFixed(1)+' '+(it.g[0]*it.sc/2).toFixed(0)+' '+(it.g[1]*it.sc/2).toFixed(0)+') scale('+it.sc+')'});
+          var an=el('g',{class:'la'}); an.style.setProperty('--i',it.i);
+          it.g[2].forEach(function(p){ var a={d:p[0]}; if(p[1]&&layer==='f') a['fill-rule']='evenodd'; an.appendChild(el('path',a)) });
+          pos.appendChild(an); grp.appendChild(pos);
+        });
+        svg.appendChild(grp);
+      });
+      host.appendChild(svg);
+    });
+  }
+  function play(host,cls){ host.classList.remove('go','wave'); void host.getBoundingClientRect(); host.classList.add(cls||'go') }
+  $$('.L').forEach(function(h){ letter(h); h.addEventListener('pointerenter',function(){ if(motion) play(h,'wave') }) });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); if(motion) play(e.target) } }) },{threshold:.4});
+    $$('h2.L').forEach(function(h){ if(h.id!=='heroL') io.observe(h) });
+  }
+
+  /* ---------- motion switch ---------- */
+  var mBtn=$('#motionBtn');
+  function paintMotion(){ root.dataset.motion=motion?'on':'off'; mBtn.setAttribute('aria-pressed',motion); mBtn.textContent='Motion: '+(motion?'on':'off'); onScroll() }
+  mBtn.addEventListener('click',function(){ motion=!motion; store.set('mkh-motion',motion?'on':'off'); paintMotion() });
+
+  /* ---------- intro loader (first visit, about 1.3 seconds) ---------- */
+  var jokes=['Waking up the characters.','Sharpening every pencil.','Dusting off the armour.','Finding where Dave left the ball.'], ji=0;
+  function intro(){
+    if(!motion){ play($('#heroL')); return }
+    var o=document.createElement('div'); o.className='intro'; o.setAttribute('role','status');
+    o.innerHTML='<div class="intro-in"><img src="assets/st-eyes.webp" alt=""><p class="L" data-t="0"></p><p class="joke"></p></div>';
+    o.querySelector('.joke').textContent=jokes[ji++%jokes.length];
+    document.body.appendChild(o);
+    var num=o.querySelector('.L'), t0=performance.now(), last=-1;
+    var gone=false; function leave(){ if(gone) return; gone=true; o.classList.add('out'); play($('#heroL')); setTimeout(function(){o.remove()},600) }
+    setTimeout(leave,2600);
+    (function step(now){
+      var p=Math.min(1,(now-t0)/1300), v=Math.round(p*100);
+      if(v-last>=4||p===1){ last=v; num.dataset.t=String(v); letter(num) }
+      if(p<1) requestAnimationFrame(step);
+      else setTimeout(leave,160);
+    })(t0);
+  }
+  $('#introBtn').addEventListener('click',function(){ scrollTo(0,0); intro() });
+
+  /* ---------- 3D books lean toward the pointer ---------- */
+  $$('.book').forEach(function(b){
+    b.addEventListener('pointermove',function(e){
+      if(!motion) return;
+      var r=b.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      b.style.setProperty('--ry',(6-px*60).toFixed(1)+'deg'); b.style.setProperty('--rx',(-py*20).toFixed(1)+'deg');
+    });
+    b.addEventListener('pointerleave',function(){ b.style.removeProperty('--ry'); b.style.removeProperty('--rx') });
+  });
+
+  /* ---------- hero: the room changes with the book ---------- */
+  var feats=[
+    {k:'joey',front:'cover-joey',spine:'spine-joey',sc:'#1F5BD8',bg:'#BFE6FF',fg:'#15133A',lf:'#FFD12E',mark:'wm-joey',alt:'Joey. Your not so regular guy',line:'His project gets wiped the night before the expo. He rebuilds it, and himself.'},
+    {k:'essie',front:'cover-essie',spine:'spine-essie',sc:'#E0862A',bg:'#FFB347',fg:'#15133A',lf:'#2F6BFF',mark:'wm-essie',alt:'The story of Essie Lane. The girl who stood for more',line:'New school, and all she wanted was to be invisible. Then staying quiet stopped being an option.'},
+    {k:'dave',front:'cover-dave',spine:'spine-dave',sc:'#3E9B1F',bg:'#6FDB6A',fg:'#15133A',lf:'#FFD12E',mark:'wm-dave',alt:'Dave. Rise of the Underdog',line:'He did not make the team. So he trained where nobody was watching.'},
+    {k:'legends',front:'cover-legends',spine:'',sc:'#12233F',bg:'#0E1024',fg:'#F4EEDD',lf:'#F2B544',mark:'wm-legends-color',alt:'Chronicles of Legends',line:'One road. One lantern. The story of Harriet Tubman, told as a graphic novel.'},
+    {k:'guwg',front:'cover-guwg',spine:'',sc:'#C9B48C',bg:'#EAD9B6',fg:'#15133A',lf:'#7A2530',mark:'wm-guwg',alt:'Growing Up with God',line:'Armed in faith, rising in strength. Thirty days, one short story a day.'}
+  ];
+  var hero=$('#hero'), hBook=$('#heroBook'), dots=$('#dots'), fi=0, hold=false, spinning=false;
+  feats.forEach(function(f,i){
+    var d=document.createElement('button'); d.className='dot'; d.type='button'; d.setAttribute('aria-label','Show '+f.alt); d.setAttribute('aria-pressed',i===0);
+    d.appendChild(document.createElement('i')); d.addEventListener('click',function(){ show(i) }); dots.appendChild(d);
+  });
+  function apply(f){
+    hBook.style.setProperty('--front','url(assets/'+f.front+'.webp)');
+    hBook.style.setProperty('--spine',f.spine?'url(assets/'+f.spine+'.webp)':'none');
+    hBook.style.setProperty('--sc',f.sc);
+    hero.style.setProperty('--bg',f.bg); hero.style.setProperty('--fg',f.fg); $('#heroL').style.setProperty('--lf',f.lf);
+    $('#nowMark').src='assets/'+f.mark+'.webp'; $('#nowMark').alt=f.alt; $('#nowLine').textContent=f.line;
+    [].forEach.call(dots.children,function(d,i){ d.setAttribute('aria-pressed',i===fi) });
+  }
+  function show(i){
+    if(spinning) return; fi=(i+feats.length)%feats.length; var f=feats[fi], bk=hBook.querySelector('.bk');
+    if(!motion||!bk.animate){ apply(f); return }
+    spinning=true;
+    bk.animate([{transform:'rotateY(22deg)'},{transform:'rotateY(202deg) scale(.9)',offset:.5},{transform:'rotateY(382deg)'}],{duration:820,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=function(){spinning=false};
+    setTimeout(function(){ apply(f) },400);
+  }
+  hBook.addEventListener('click',function(){ show(fi+1) });
+  hero.addEventListener('pointerenter',function(){hold=true}); hero.addEventListener('pointerleave',function(){hold=false});
+  hero.addEventListener('focusin',function(){hold=true}); hero.addEventListener('focusout',function(){hold=false});
+  setInterval(function(){ if(motion && !hold && !document.hidden && hero.getBoundingClientRect().bottom>200) show(fi+1) },5200);
+
+  /* ---------- drag shelf ---------- */
+  var shelf=$('#shelfRow'), sd=null;
+  shelf.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'){ sd={x:e.clientX,l:shelf.scrollLeft}; shelf.classList.add('dragging') } });
+  addEventListener('pointermove',function(e){ if(sd) shelf.scrollLeft=sd.l-(e.clientX-sd.x) });
+  addEventListener('pointerup',function(){ sd=null; shelf.classList.remove('dragging') });
+
+  /* ---------- world tiles ---------- */
+  $$('.tile').forEach(function(t){ t.addEventListener('click',function(){ $(t.dataset.go).scrollIntoView({behavior:motion?'smooth':'auto',block:'start'}) }) });
+
+  /* ---------- Crafted: three books, one frame ---------- */
+  var crafted={
+    joey:{bg:'#BFE6FF',mark:'wm-crafted-blue',plate:'wm-joey',plateAlt:'Joey. Your not so regular guy',art:'art-joey',pos:'50% 50%',artAlt:'Joey daydreams at his desk; his thought cloud shows a city of glass towers and wind turbines',face:true,
+      lines:['They can twist the truth. But they can’t stop the rise.','They may have stolen the folder. But they can’t steal my dream.','Let’s build something incredible.']},
+    essie:{bg:'#FFD08A',mark:'wm-crafted-orange',plate:'wm-essie',plateAlt:'The story of Essie Lane. The girl who stood for more',art:'art-essie',pos:'50% 24%',artAlt:'Essie Lane walks down a crowded school corridor, smiling, while other students watch',face:false,
+      lines:['All I wanted was to be invisible.','Sooner or later, ignoring it wasn’t an option.']},
+    dave:{bg:'#B9F0A8',mark:'wm-crafted-green',plate:'wm-dave',plateAlt:'Dave. Rise of the Underdog',art:'art-dave',pos:'50% 38%',artAlt:'Dave stands with a broom beside the substitutes bench, watching the match',face:false,
+      lines:['Being unseen doesn’t mean being unwanted.','I didn’t make the team. Again.']}
+  };
+  var cKey='joey', li=0, bubble=$('#bubble'), typer=null;
+  function say(t){ clearInterval(typer); if(!motion){bubble.textContent=t; return} var i=0; bubble.textContent=''; typer=setInterval(function(){ bubble.textContent=t.slice(0,++i); if(i>=t.length) clearInterval(typer) },26) }
+  function setCrafted(k){
+    cKey=k; li=0; var c=crafted[k];
+    $('#crafted').style.setProperty('--bg',c.bg);
+    $('#cMark').src='assets/'+c.mark+'.webp';
+    $('#cPlate').src='assets/'+c.plate+'.webp'; $('#cPlate').alt=c.plateAlt;
+    var art=$('#cArt'); art.src='assets/'+c.art+'.webp'; art.alt=c.artAlt; art.style.objectPosition=c.pos;
+    $('#cFace').hidden=!c.face;
+    $$('#cTabs .chipbtn').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.c===k) });
+    say(c.lines[0]);
+  }
+  $$('#cTabs .chipbtn').forEach(function(b){ b.addEventListener('click',function(){ setCrafted(b.dataset.c) }) });
+  $('#bubbleBtn').addEventListener('click',function(){ var l=crafted[cKey].lines; li=(li+1)%l.length; say(l[li]) });
+
+  /* ---------- scroll-driven: scene depth, Joey panels, devotional spread ---------- */
+  var panels=$$('.panel'), frame=$('#frame'), spread=$('#spread'), ticking=false;
+  function c01(v){return Math.max(0,Math.min(1,v))}
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      var vh=innerHeight;
+      panels.forEach(function(p){ var r=p.getBoundingClientRect(); p.style.setProperty('--p',motion?c01((vh*.95-r.top)/(vh*.55)).toFixed(3):'1') });
+      var fr=frame.getBoundingClientRect(); frame.style.setProperty('--sp',motion?c01((vh-fr.top)/(vh+fr.height)).toFixed(3):'.5');
+      var s=spread.getBoundingClientRect(); spread.style.setProperty('--sp',motion?c01((vh-s.top)/(vh*.6)).toFixed(3):'1');
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll);
+
+  /* ---------- lantern ---------- */
+  var lan=$('#lantern'), lanUsed=false, t0=performance.now();
+  function lanSet(x,y){ lan.style.setProperty('--x',x+'%'); lan.style.setProperty('--y',y+'%') }
+  lan.addEventListener('pointermove',function(e){ lanUsed=true; var r=lan.getBoundingClientRect(); lanSet(((e.clientX-r.left)/r.width*100).toFixed(1),((e.clientY-r.top)/r.height*100).toFixed(1)) });
+  (function drift(now){ if(!lanUsed){ if(motion && !document.hidden){ var t=(now-t0)/1000; lanSet((45+Math.sin(t*.5)*26).toFixed(1),(45+Math.cos(t*.37)*20).toFixed(1)) } requestAnimationFrame(drift) } })(t0);
+
+  /* ---------- devotional: 30 days ---------- */
+  var days=$('#days'), read=0;
+  for(var d=1;d<=30;d++){ (function(n){
+    var b=document.createElement('button'); b.className='day'; b.type='button'; b.textContent=n; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Day '+n);
+    b.addEventListener('click',function(e){ var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on); read+=on?1:-1; $('#dayCount').textContent=read+' of 30 days read'; if(on){ var r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,8) } });
+    days.appendChild(b);
+  })(d) }
+  $('#dayBtn').addEventListener('click',function(e){ e.preventDefault(); var first=days.querySelector('[aria-pressed="false"]'); if(first) first.click() });
+
+  /* ---------- club door, cookie ---------- */
+  function door(adult){
+    $('#doorKid').setAttribute('aria-pressed',!adult); $('#doorAdult').setAttribute('aria-pressed',adult);
+    $('#doorTitle').textContent=adult?'For parents':'This month’s challenge';
+    $('#doorText').textContent=adult?'Book club sign-up, parent trainings and checkout live here, written plainly. Children never create an account or type in a detail.':'Draw the robot Joey should build next. The best ones go up on the wall. Ask a grown-up to send yours in.';
+    $('#doorBtn').firstChild.textContent=adult?'See the trainings ':'See how it works ';
+  }
+  $('#doorKid').addEventListener('click',function(){door(false)}); $('#doorAdult').addEventListener('click',function(){door(true)});
+  $('#doorBtn').addEventListener('click',function(e){e.preventDefault()});
+  $('#cookieBtn').addEventListener('click',function(e){ var r=e.currentTarget.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,14); e.currentTarget.textContent='Thanks' });
+
+  /* ---------- confetti for real wins ---------- */
+  var inks=['#2F6BFF','#FFD12E','#FF5A45','#22C788','#8A4DFF','#FF7AB6'];
+  function confetti(x,y,n){
+    if(!motion) return;
+    for(var i=0;i<(n||16);i++){
+      var b=document.createElement('span'); b.className='bit'; b.style.left=x+'px'; b.style.top=y+'px'; b.style.background=inks[i%6]; document.body.appendChild(b);
+      var a=Math.random()*Math.PI*2, r=60+Math.random()*110;
+      b.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+80)+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(nn){return function(){nn.remove()}})(b);
+    }
+  }
+  $$('.sys .btn').forEach(function(b){ b.addEventListener('click',function(e){ var r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,12) }) });
+
+  /* ---------- lettering playground ---------- */
+  var typeIn=$('#typeIn'), typeL=$('#typeL');
+  typeIn.addEventListener('input',function(){ typeL.dataset.t=typeIn.value; letter(typeL) });
+  $$('#fillPicks .chipbtn').forEach(function(b){ b.addEventListener('click',function(){
+    typeL.style.setProperty('--lf',b.dataset.f); $('#typeOut').style.setProperty('--o-bg',b.dataset.b);
+    $$('#fillPicks .chipbtn').forEach(function(o){o.setAttribute('aria-pressed',o===b)}); if(motion) play(typeL);
+  }) });
+
+  /* ---------- swatches, body text ---------- */
+  var note=$('#copyNote'), noteText=note.textContent, noteTimer=null;
+  $$('.sw').forEach(function(b){ b.addEventListener('click',function(){
+    var hex=b.dataset.hex;
+    function done(ok){ note.textContent=ok?('Copied '+hex+'.'):('Copy this one by hand: '+hex); clearTimeout(noteTimer); noteTimer=setTimeout(function(){note.textContent=noteText},2600) }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(hex).then(function(){done(true)},function(){done(false)}) } else done(false);
+  }) });
+  var clean=false, bBtn=$('#bodyBtn');
+  bBtn.addEventListener('click',function(){ clean=!clean; root.style.setProperty('--body',clean?'var(--ui)':'var(--hand)'); bBtn.setAttribute('aria-pressed',clean); bBtn.textContent=clean?'Switch back to handwritten':'Switch to a clean face' });
+
+  $$('.nav a, .hero-copy .btn').forEach(function(a){ a.addEventListener('click',function(e){ var t=a.getAttribute('href'); if(t&&t.charAt(0)==='#'){ e.preventDefault(); $(t).scrollIntoView({behavior:motion?'smooth':'auto',block:'start'}) } }) });
+
+  paintMotion();
+  if(store.get('mkh-intro4')) { if(motion) play($('#heroL')) } else { store.set('mkh-intro4','1'); intro() }
+})();
+</script>

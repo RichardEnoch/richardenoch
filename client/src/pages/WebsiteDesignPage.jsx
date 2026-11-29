@@ -66,6 +66,7 @@ const PROJECTS = [
       "A home for a children's publisher — books, comics and devotionals for readers aged 8 to 16. Organised around the story worlds a young reader picks from, with a book club for them and a separate path for the grown-ups buying.",
     url: "https://www.marykidshub.com/",
     liveUrl: "https://www.marykidshub.com/",
+    caseStudy: "/projects/mary-kids-hub",
     // The site sends X-Frame-Options: SAMEORIGIN, so it cannot be embedded.
     // A capture of the live homepage stands in for the iframe.
     shot: marykidshubShot,
@@ -351,6 +352,14 @@ const ProjectSection = ({ project, index }) => {
             Visit live site
             <Link02Icon size={13} />
           </a>
+          {project.caseStudy && (
+            <Link
+              to={project.caseStudy}
+              className="mt-1 inline-flex w-fit items-center gap-2 rounded-xl border border-[#89ff00]/40 bg-[#89ff00]/10 px-4 py-2 text-xs font-semibold text-[#89ff00] transition hover:bg-[#89ff00]/20"
+            >
+              Read the case study →
+            </Link>
+          )}
         </motion.div>
 
         {/* Right: what the work actually covered */}

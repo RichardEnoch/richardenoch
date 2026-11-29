@@ -476,6 +476,7 @@ const WEB_PROJECTS = [
     category: "Children's Publishing · Books",
     thumb: webMaryKidsHub,
     live: "https://www.marykidshub.com/",
+    caseStudy: "/projects/mary-kids-hub",
   },
 ];
 
@@ -485,7 +486,7 @@ function WebsiteGrid({ onOpen }) {
       {WEB_PROJECTS.map((p, i) => (
         <motion.article
           key={p.id}
-          onClick={onOpen}
+          onClick={() => onOpen(p)}
           className="
             sheen group flex cursor-pointer flex-col overflow-hidden
             rounded-[24px] border border-neutral-700 bg-black/40
@@ -528,6 +529,13 @@ function WebsiteGrid({ onOpen }) {
                 {p.name}
               </h3>
               <p className="truncate text-[12px] text-white/45">{p.category}</p>
+              {/* A card with a case study opens it; the rest open the
+                  websites index. The label says which. */}
+              {p.caseStudy && (
+                <p className="mt-1.5 text-[12px] font-semibold text-[#89ff00]">
+                  Read the case study →
+                </p>
+              )}
             </div>
             <a
               href={p.live}
@@ -847,7 +855,9 @@ const ProjectGrid = ({ contained = true, excludeSlug, excludeKind, tab }) => {
       {/* ---- CONTENT ---- */}
       <div className="mt-10">
         {isWebTab ? (
-          <WebsiteGrid onOpen={() => navigate("/website-design")} />
+          <WebsiteGrid
+            onOpen={(p) => navigate(p.caseStudy || "/website-design")}
+          />
         ) : gridLoading ? (
           <p className="text-sm text-neutral-300">Loading projects…</p>
         ) : status.error && filteredItems.length === 0 ? (

@@ -16,7 +16,8 @@
 //    the frame is actually interacted with, and the open-in-a-tab link is
 //    always present rather than being a fallback nobody sees.
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import FrameGuard from "./FrameGuard";
 
 const G = "#a3e635";
 
@@ -26,25 +27,51 @@ const LiveEmbed = ({
   title = "Live site",
   ratio = "16/10",
   openLabel = "Open in a new tab",
+  /* Load the site by itself as the reader approaches it, instead of waiting
+     for a click. The frame is then live to scroll straight away. */
+  autoLoad = false,
 }) => {
   const [live, setLive] = useState(false);
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    if (!autoLoad || live || !boxRef.current) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setLive(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(boxRef.current);
+    return () => io.disconnect();
+  }, [autoLoad, live]);
 
   return (
     <div className="relative">
       <div
+        ref={boxRef}
         className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#04101F]"
         style={{ aspectRatio: ratio }}
       >
         {live ? (
-          <iframe
-            src={src}
-            title={title}
-            loading="lazy"
-            className="h-full w-full border-0"
-            /* No allow-top-navigation: an embedded page must not be able to
-               move the portfolio out from under the reader. */
-            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-          />
+          (() => {
+            const frame = (
+              <iframe
+                src={src}
+                title={title}
+                loading="lazy"
+                className="h-full w-full border-0"
+                /* No allow-top-navigation: an embedded page must not be able to
+                   move the portfolio out from under the reader. */
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+              />
+            );
+            // Loaded without a click, so it must not take the wheel uninvited.
+            return autoLoad ? <FrameGuard>{frame}</FrameGuard> : frame;
+          })()
         ) : (
           <>
             {poster && (
@@ -118,7 +145,7 @@ const LiveEmbed = ({
             />
           </svg>
         </a>
-        {live && (
+        {live && !autoLoad && (
           <button
             type="button"
             onClick={() => setLive(false)}

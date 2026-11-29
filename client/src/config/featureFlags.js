@@ -62,3 +62,12 @@ export function linkIsLive(to) {
 export function liveLinks(links = []) {
   return links.filter((l) => linkIsLive(l && (l.to || l.href)));
 }
+
+/* Work in review. Pages and parts that are finished in code but not yet
+ * approved for the public site: the Global QS Student Summit case study, and
+ * sample testimonial wording that is waiting for the client's own words.
+ *
+ * They show only in a build made with VITE_SHOW_DRAFTS=1 (the local review
+ * preview). The live site is built without it, so they never reach it.
+ */
+export const SHOW_DRAFTS = import.meta.env.VITE_SHOW_DRAFTS === "1";

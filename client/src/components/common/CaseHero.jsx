@@ -32,6 +32,10 @@ const CaseHero = ({
   focus = "center",
   overlay = "#07090C",
   minHeight = "86vh",
+  /* The copy column. Defaults to the bleed width used by the ADLM pages;
+     pages laid out on the standard 1400px column pass "max-w-[1400px]" so the
+     hero lines up with the sections under it. */
+  width = "max-w-[1560px]",
 }) => (
   <section
     className="relative flex w-full flex-col overflow-hidden"
@@ -94,7 +98,7 @@ const CaseHero = ({
 
     {/* ── copy ── */}
     <div className="relative z-10 mt-auto px-4 pb-16 pt-32 sm:px-8 sm:pb-20 lg:px-12">
-      <div className="mx-auto max-w-[1560px]">
+      <div className={`mx-auto ${width}`}>
         {badge && (
           <motion.span
             initial={{ opacity: 0, y: 14 }}

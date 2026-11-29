@@ -29,6 +29,10 @@ const CleansteadProject = React.lazy(
   () => import("./pages/CleansteadProject.jsx"),
 );
 const BookRionProject = React.lazy(() => import("./pages/BookRionProject.jsx"));
+const GqssProject = React.lazy(() => import("./pages/GqssProject.jsx"));
+const MaryKidsHubProject = React.lazy(
+  () => import("./pages/MaryKidsHubProject.jsx"),
+);
 const ADLMStudioPage = React.lazy(() => import("./pages/ADLMStudioPage.jsx"));
 const NiqsUIProject = React.lazy(() => import("./pages/NiqsUIProject.jsx"));
 const YDpayBrandPage = React.lazy(() => import("./pages/YDpayBrandPage.jsx"));
@@ -52,7 +56,7 @@ const OfferPage = React.lazy(() => import("./pages/OfferPage.jsx"));
 
 /* Featured projects — one project spanning several disciplines, each
    discipline on its own route so it can be linked to directly. */
-import { adlmLive } from "./config/featureFlags";
+import { adlmLive, SHOW_DRAFTS } from "./config/featureFlags";
 
 const AdlmHub = React.lazy(() => import("./pages/featured/AdlmHub.jsx"));
 const AdlmBrand = React.lazy(() => import("./pages/featured/AdlmBrand.jsx"));
@@ -95,6 +99,11 @@ export const routes = [
       { path: "projects/verde-luxe", element: <VerdeLuxeProject /> },
       { path: "projects/cleanstead", element: <CleansteadProject /> },
       { path: "projects/book-rion", element: <BookRionProject /> },
+      { path: "projects/mary-kids-hub", element: <MaryKidsHubProject /> },
+      // In review: local preview only until approved (config/featureFlags).
+      ...(SHOW_DRAFTS
+        ? [{ path: "projects/global-qs-student-summit", element: <GqssProject /> }]
+        : []),
       { path: "projects/ydpay-brand", element: <YDpayBrandPage /> },
       { path: "graphic-design", element: <GraphicDesignPage /> },
       { path: "adlm-studio-designs", element: <ADLMStudioPage /> },
