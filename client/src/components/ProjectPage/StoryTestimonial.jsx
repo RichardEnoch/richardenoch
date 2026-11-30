@@ -28,7 +28,9 @@ export default function StoryTestimonial({
   draft = false,
 }) {
   // Sample wording is for review only; it is never shown as the client's words.
-  if (draft && !SHOW_DRAFTS) return null;
+  // On the live site a draft shows as "on its way" instead, so the slot stays
+  // visible until the real testimonial arrives.
+  const pending = draft && !SHOW_DRAFTS;
 
   return (
     <figure className="relative">
@@ -51,7 +53,7 @@ export default function StoryTestimonial({
             style={{ background: "#FFF8E7", borderColor: INK }}
           />
 
-          {draft && (
+          {draft && !pending && (
             <span className="absolute -top-4 right-6 rounded-full border-2 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em]" style={{ background: "#FF6B5B", borderColor: INK, color: "#fff" }}>
               Sample wording · awaiting the client's words
             </span>
@@ -63,10 +65,15 @@ export default function StoryTestimonial({
 
           <blockquote className="mt-4">
             <p className="font-['Outfit'] text-[26px] font-semibold leading-[1.25] tracking-[-0.02em] sm:text-[32px]" style={{ color: INK }}>
-              {pull}
+              {pending ? `${name.split(" ")[0]}'s words are on their way.` : pull}
             </p>
+            {pending && (
+              <p className="mt-4 text-[17px] leading-[1.65]" style={{ color: `${INK}B3` }}>
+                A testimonial from the client is coming soon. Check back shortly.
+              </p>
+            )}
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {!pending && <div className="mt-8 grid gap-6 md:grid-cols-3">
               {parts.map((p) => (
                 <div key={p.label}>
                   <p className="mb-2 inline-block rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ background: accent, color: INK }}>
@@ -77,7 +84,7 @@ export default function StoryTestimonial({
                   </p>
                 </div>
               ))}
-            </div>
+            </div>}
           </blockquote>
 
           <figcaption className="mt-9 flex items-center gap-4 border-t-2 border-dashed pt-6" style={{ borderColor: `${INK}33` }}>
