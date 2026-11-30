@@ -14,7 +14,10 @@ const ScrollToTop = () => {
       const go = () => {
         const el = document.getElementById(id);
         if (el) {
-          const y = el.getBoundingClientRect().top + window.scrollY - 16;
+          // Respect the section's own scroll-margin (sticky bars sit above some
+          // sections), falling back to a small gap.
+          const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 16;
+          const y = el.getBoundingClientRect().top + window.scrollY - margin;
           if (window.__lenis) window.__lenis.scrollTo(y, { force: true });
           // Without Lenis the visitor has asked for reduced motion (or it
           // failed to start), so an animated glide is exactly what they

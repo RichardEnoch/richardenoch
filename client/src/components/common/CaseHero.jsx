@@ -115,7 +115,7 @@ const CaseHero = ({
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.24 }}
-          className="type-display-1 mb-6 max-w-[18ch]"
+          className="type-display-1 mb-6 max-w-[18ch] [text-wrap:balance]"
           style={{
             background: "linear-gradient(180deg,#ffffff 0%,#b4b4b4 100%)",
             WebkitBackgroundClip: "text",

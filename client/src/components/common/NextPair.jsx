@@ -148,8 +148,8 @@ const NextPair = ({ inProject, inCategory, className = "" }) => {
         }}
       />
 
-      <div className="relative px-4 py-20 sm:px-8 sm:py-24 lg:px-16">
-        <div className="mx-auto max-w-[1100px]">
+      <div className="relative px-4 pb-20 pt-10 sm:px-8 sm:pb-24 sm:pt-12 lg:px-12">
+        <div className="mx-auto max-w-[1400px]">
           <p className="type-eyebrow mb-8 text-white/35">Where next</p>
           <div
             className={`grid gap-4 ${both ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}

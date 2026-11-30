@@ -137,6 +137,70 @@ const TierCard = ({ tier }) => (
   </div>
 );
 
+/* Glide to a service, landing below the sticky bar (the section's
+   scroll-margin), and keep the address shareable. */
+const jumpTo = (e, id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 16;
+  const y = el.getBoundingClientRect().top + window.scrollY - margin;
+  if (window.__lenis) window.__lenis.scrollTo(y, { duration: 0.9 });
+  else window.scrollTo({ top: y, behavior: "smooth" });
+  window.history.replaceState(null, "", `#${id}`);
+};
+
+/* "What do you need?" A tile per service, right under the intro, so a
+   visitor goes straight to the one they came for instead of scrolling past
+   the others. Each tile is a plain anchor, so it also works as a deep link. */
+const ServicePicker = ({ items }) => (
+  <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    {items.map((s) => (
+      <a
+        key={s.id}
+        href={`#${s.id}`}
+        onClick={(e) => jumpTo(e, s.id)}
+        className="card-surface card-surface-hover group flex flex-col justify-between gap-6 p-5"
+      >
+        <span>
+          <span className="block text-[17px] font-semibold text-white">{s.label}</span>
+          <span className="mt-1.5 block text-[14px] leading-[1.5] text-white/50">{s.line}</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-lime-400 transition-transform duration-300 group-hover:translate-x-1">
+          See prices <ArrowRight01Icon size={15} />
+        </span>
+      </a>
+    ))}
+  </div>
+);
+
+/* The services stay pinned under the nav while you scroll the prices, with
+   the one on screen highlighted, so switching is always one click. */
+const ServiceBar = ({ items, active }) => (
+  <div className="sticky top-[76px] z-30 mt-14 border-y border-white/8 bg-[#050505]/85 backdrop-blur-md">
+    <nav className="mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-4 py-3 lg:px-6" aria-label="Services">
+      {items.map((s) => {
+        const on = active === s.id;
+        return (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            onClick={(e) => jumpTo(e, s.id)}
+            aria-current={on ? "true" : undefined}
+            className={`shrink-0 rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors duration-200 ${
+              on
+                ? "border-transparent bg-gradient-to-b from-[#A3E635] to-[#65A30D] text-black"
+                : "border-white/12 text-white/65 hover:border-white/30 hover:text-white"
+            }`}
+          >
+            {s.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+);
+
 const PricingTiers = () => {
   /* Brand prices are quoted in dollars, website and flyer prices in naira.
      Both are shown in both currencies, so the card needs the live rate. */
@@ -150,6 +214,27 @@ const PricingTiers = () => {
   }, []);
 
   const sections = useMemo(() => buildRateSections(fxRate), [fxRate]);
+  const picks = useMemo(
+    () => [
+      ...sections.map(({ id, label, line }) => ({ id, label, line })),
+      { id: "scoped", label: "Scoped work", line: "Product UI/UX, presentations and publications" },
+    ],
+    [sections],
+  );
+
+  const [active, setActive] = useState(null);
+  useEffect(() => {
+    const els = picks.map((p) => document.getElementById(p.id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (seen[0]) setActive(seen[0].target.id);
+      },
+      { rootMargin: "-140px 0px -55% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [picks]);
 
   return (
     <section className="relative w-full bg-[#050505] pb-24 pt-16 lg:pb-28 lg:pt-20">
@@ -174,30 +259,15 @@ const PricingTiers = () => {
             </h2>
 
             <p className="type-measure mt-6 text-[17px] leading-[1.6] text-white/60">
-              Three services sell in tiers. Pick the one that matches what you
-              need, or scroll past them to the work that is scoped per project.
+              Pick the service you came for and go straight to its prices.
+              Everything a package includes is listed on its card.
               A {DEPOSIT_PCT}% deposit starts any booking.
             </p>
 
-            {/* Plain text links, not another row of buttons — they move you down
-              the page rather than swapping what is on it. */}
-            <nav className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px]">
-              {sections.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="text-white/45 underline-offset-4 transition-colors duration-300 hover:text-lime-400 hover:underline"
-                >
-                  {s.label}
-                </a>
-              ))}
-              <a
-                href="#scoped"
-                className="text-white/45 underline-offset-4 transition-colors duration-300 hover:text-lime-400 hover:underline"
-              >
-                Scoped per project
-              </a>
-            </nav>
+            <p className="mt-10 text-[13px] font-semibold uppercase tracking-[0.2em] text-white/40">
+              What do you need?
+            </p>
+            <ServicePicker items={picks} />
 
             <p className="mt-6 max-w-[70ch] text-[13px] leading-[1.6] text-white/35">
               Type licensing, stock and print proofs are quoted at cost on top
@@ -212,6 +282,8 @@ const PricingTiers = () => {
             </p>
           </SectionReveal>
         </div>
+
+        <ServiceBar items={picks} active={active} />
 
         {/* ── One section per tiered service ── */}
         {sections.map((section, i) => (

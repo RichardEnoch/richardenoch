@@ -595,7 +595,7 @@ export default function MaryKidsHubProject() {
 
         {/* ── 05 what I built ── */}
         <Section id="did">
-          <div className="mb-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-14">
+          <div className="mb-12 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-14">
           <Prose>
             <Rise>
               <SLabel n="05" t="What I built" />
@@ -831,7 +831,7 @@ export default function MaryKidsHubProject() {
         </Section>
 
         {/* ── 09 what it changed ── */}
-        <Section id="changed">
+        <Section id="changed" className="!pb-10">
           <Prose>
             <Rise>
               <SLabel n="10" t="What it changed in my process" />

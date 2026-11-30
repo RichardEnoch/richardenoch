@@ -56,7 +56,7 @@ const OfferPage = React.lazy(() => import("./pages/OfferPage.jsx"));
 
 /* Featured projects — one project spanning several disciplines, each
    discipline on its own route so it can be linked to directly. */
-import { adlmLive, SHOW_DRAFTS } from "./config/featureFlags";
+import { adlmLive } from "./config/featureFlags";
 
 const AdlmHub = React.lazy(() => import("./pages/featured/AdlmHub.jsx"));
 const AdlmBrand = React.lazy(() => import("./pages/featured/AdlmBrand.jsx"));
@@ -100,10 +100,7 @@ export const routes = [
       { path: "projects/cleanstead", element: <CleansteadProject /> },
       { path: "projects/book-rion", element: <BookRionProject /> },
       { path: "projects/mary-kids-hub", element: <MaryKidsHubProject /> },
-      // In review: local preview only until approved (config/featureFlags).
-      ...(SHOW_DRAFTS
-        ? [{ path: "projects/global-qs-student-summit", element: <GqssProject /> }]
-        : []),
+      { path: "projects/global-qs-student-summit", element: <GqssProject /> },
       { path: "projects/ydpay-brand", element: <YDpayBrandPage /> },
       { path: "graphic-design", element: <GraphicDesignPage /> },
       { path: "adlm-studio-designs", element: <ADLMStudioPage /> },

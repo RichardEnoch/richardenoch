@@ -183,6 +183,56 @@ export const FLYER_TIERS = [
   },
 ];
 
+/* ── Event branding ── three packages, no published price. Every package is
+   quoted from the event's scope and timeline. Physical-event items (banners,
+   tags, merch, backdrop) are add-ons on any of them. */
+export const EVENT_TIERS = [
+  {
+    id: "ignite",
+    quote: true,
+    audience: "Get the word out",
+    description: "The identity and everything you need to announce your event.",
+    features: [
+      "Event identity (a logo or unique mark)",
+      "Main flyer",
+      "Announcements and teasers",
+      "Countdown designs",
+      "How to register",
+    ],
+  },
+  {
+    id: "showcase",
+    quote: true,
+    audience: "Before, during and after",
+    description: "The full visual journey of your event, delivered as files.",
+    inherits: "Ignite",
+    features: [
+      "Speaker flyers and bios",
+      "Sponsors and partners",
+      "“I'll be attending” card",
+      "During: “we are live”, welcome screen, slides, “speaking now”",
+      "After: thank you, testimonials and certificates",
+      "A set number of per-person designs",
+    ],
+  },
+  {
+    id: "flagship",
+    quote: true,
+    featured: true,
+    badge: "Most complete",
+    audience: "The whole system",
+    description: "Everything, plus the website and tools to run the event yourself.",
+    inherits: "Showcase",
+    features: [
+      "Event website: registration, programme and live page",
+      "Design studio: make your own speaker, panelist and certificate designs",
+      "Organiser dashboard: registrations, email composer and analytics",
+    ],
+  },
+];
+
+export const EVENT_NAMES = { ignite: "Ignite", showcase: "Showcase", flagship: "Flagship" };
+
 /* Services that are not sold in tiers. Presentation and publication work has
    no published price yet; product design is scoped per engagement. Stating
    that plainly beats an empty tab. */
@@ -216,10 +266,14 @@ const toCard = (t, rate, { cadence, href, cta, perDesign }) => ({
   features: t.features,
   featured: Boolean(t.featured),
   badge: t.badge || "",
-  priceMain:
-    t.usd == null ? "Custom" : `${t.from ? "From " : ""}${usdText(t.usd)}`,
-  priceSub:
-    t.usd == null
+  priceMain: t.quote
+    ? "On request"
+    : t.usd == null
+      ? "Custom"
+      : `${t.from ? "From " : ""}${usdText(t.usd)}`,
+  priceSub: t.quote
+    ? "Quoted on your scope and timeline"
+    : t.usd == null
       ? `from ${usdText(t.perDesignUSD)} per design`
       : perDesign
         ? `${toNGN(t.usd, rate)} · ${usdText(t.perDesignUSD)} per design`
@@ -234,6 +288,7 @@ export function buildRateSections(rate) {
     {
       id: "brand-identity",
       label: "Brand identity",
+      line: "Logos, identity systems and brand guidelines",
       width: "standard",
       heading: "Brand identity",
       blurb:
@@ -249,6 +304,7 @@ export function buildRateSections(rate) {
     {
       id: "websites",
       label: "Websites",
+      line: "Websites and web systems, from design to build",
       width: "standard",
       heading: "Website design & build",
       blurb:
@@ -264,6 +320,7 @@ export function buildRateSections(rate) {
     {
       id: "graphic-design",
       label: "Graphic design",
+      line: "Flyers and social designs, sold in packs",
       /* Four tiers, so this one runs on the wide measure. */
       width: "wide",
       heading: "Flyers & social design",
@@ -275,6 +332,22 @@ export function buildRateSections(rate) {
           href: `/book-flyer?plan=${t.id}`,
           cta: t.usd == null ? "Request a quote" : "Book this pack",
           perDesign: true,
+        }),
+      ),
+    },
+    {
+      id: "event-branding",
+      label: "Event branding",
+      line: "Every visual an event needs, before, during and after",
+      width: "standard",
+      heading: "Event branding",
+      blurb:
+        "Everything people see, from the first announcement to the thank-you, as one identity. Each package is quoted from your event's scope and timeline. Banners, tags, merch and backdrops for physical events can be added to any of them.",
+      tiers: EVENT_TIERS.map((t) =>
+        toCard({ ...t, name: EVENT_NAMES[t.id] }, rate, {
+          cadence: "per event",
+          href: `/contact?service=event-branding&plan=${t.id}`,
+          cta: "Tell me about your event",
         }),
       ),
     },
