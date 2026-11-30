@@ -8,6 +8,7 @@ import PageMeta from "../components/common/PageMeta";
 import { Button, Input, Textarea, Label, Field } from "../components/ui";
 import { OWNER } from "../config/plans";
 import { submitBooking } from "../api/bookings";
+import { buildRateSections, FALLBACK_RATE } from "../data/ratePlans";
 
 const SERVICE_OPTIONS = [
   "Brand Identity",
@@ -40,299 +41,34 @@ const BUDGETS = [
   "Not sure yet",
 ];
 
-// Package data sourced from ratePlansData.js / backend
-const SERVICE_PLANS = {
-  "UI / UX Design": {
-    label: "Product UI / UX",
-    plans: [
-      {
-        name: "Essentials",
-        price: "$500",
-        desc: "UI refresh for key screens.",
-        deliverables: [
-          "UX audit report",
-          "5 key screen designs",
-          "Mobile-first layouts",
-          "Design handoff files",
-        ],
-      },
-      {
-        name: "Standard",
-        price: "$1,200",
-        featured: true,
-        desc: "Complete UI kit for your MVP.",
-        deliverables: [
-          "Up to 15 screen designs",
-          "Component library",
-          "Interactive prototype",
-          "Design system basics",
-          "Developer handoff pack",
-        ],
-      },
-      {
-        name: "Full Suite",
-        price: "$2,500",
-        desc: "End-to-end UX + full UI.",
-        deliverables: [
-          "UX research & user flows",
-          "Wireframes",
-          "30+ screen designs",
-          "Full design system",
-          "Clickable prototype",
-          "QA design support",
-        ],
-      },
-    ],
-  },
-  "Brand Identity": {
-    label: "Brand Identity",
-    plans: [
-      {
-        name: "Gold",
-        price: "$100",
-        desc: "Core brand for startups.",
-        deliverables: [
-          "Primary logo (SVG, PNG, PDF)",
-          "Brand colour palette",
-          "Typography selection",
-          "Basic style guide",
-        ],
-      },
-      {
-        name: "Silver",
-        price: "$299",
-        featured: true,
-        desc: "Everything you need to launch.",
-        deliverables: [
-          "Everything in Gold",
-          "Business card design",
-          "Letterhead design",
-          "Social media kit",
-          "Brand guidelines (20 pages)",
-        ],
-      },
-      {
-        name: "Platinum",
-        price: "$650",
-        desc: "Full brand system.",
-        deliverables: [
-          "Everything in Silver",
-          "Brand strategy doc",
-          "Brand voice guide",
-          "Mockup library",
-          "Stationery set",
-          "Brand presentation deck",
-        ],
-      },
-    ],
-  },
-  "Logo Design": {
-    label: "Logo Design",
-    plans: [
-      {
-        name: "Gold",
-        price: "$100",
-        desc: "Core logo for new businesses.",
-        deliverables: [
-          "Primary logo (SVG, PNG, PDF)",
-          "2 logo variations",
-          "Light & dark versions",
-        ],
-      },
-      {
-        name: "Silver",
-        price: "$299",
-        featured: true,
-        desc: "Logo + brand essentials.",
-        deliverables: [
-          "Everything in Gold",
-          "Secondary logo mark",
-          "Colour palette",
-          "Typography pairing",
-          "Social media avatar versions",
-        ],
-      },
-      {
-        name: "Platinum",
-        price: "$650",
-        desc: "Full logo system.",
-        deliverables: [
-          "Everything in Silver",
-          "Full logo system",
-          "Brand guidelines",
-          "Icon set (10 icons)",
-          "Mascot concept",
-        ],
-      },
-    ],
-  },
-  "Website Design": {
-    label: "Website Design",
-    plans: [
-      {
-        name: "Starter",
-        price: "$400",
-        desc: "Landing page for early-stage.",
-        deliverables: [
-          "1 responsive landing page",
-          "3 content sections",
-          "Contact form",
-          "Domain setup guide",
-        ],
-      },
-      {
-        name: "Growth",
-        price: "$850",
-        featured: true,
-        desc: "Multi-page site with blog.",
-        deliverables: [
-          "Up to 5 pages",
-          "Blog setup",
-          "Basic SEO",
-          "Analytics integration",
-          "CMS integration",
-          "Mobile responsive",
-        ],
-      },
-      {
-        name: "Premium",
-        price: "$1,500",
-        desc: "Custom site with integrations.",
-        deliverables: [
-          "Up to 10 pages",
-          "Custom animations",
-          "E-commerce ready",
-          "Advanced SEO",
-          "Performance optimisation",
-          "1 month support",
-        ],
-      },
-    ],
-  },
-  "Presentation Design": {
-    label: "Presentation",
-    plans: [
-      {
-        name: "Starter",
-        price: "$120",
-        desc: "Up to 10 custom slides.",
-        deliverables: [
-          "10 custom slides",
-          "1 style direction",
-          "Icon set",
-          "Editable PPTX / Keynote",
-        ],
-      },
-      {
-        name: "Pro",
-        price: "$250",
-        featured: true,
-        desc: "Up to 25 slides + charts.",
-        deliverables: [
-          "25 slides",
-          "2 style options",
-          "Custom charts & graphs",
-          "Icon library",
-          "Slide master template",
-          "Print-ready PDF",
-        ],
-      },
-      {
-        name: "Enterprise",
-        price: "$500",
-        desc: "Large decks for teams.",
-        deliverables: [
-          "Unlimited slides",
-          "Multiple templates",
-          "Brand integration",
-          "Data visualisation",
-          "Animation effects",
-          "Editable master file",
-        ],
-      },
-    ],
-  },
-  "Pitch Deck Design": {
-    label: "Pitch Deck",
-    plans: [
-      {
-        name: "Starter",
-        price: "$120",
-        desc: "Up to 10 investor-ready slides.",
-        deliverables: [
-          "10 slides",
-          "Problem/solution/market layout",
-          "Custom graphics",
-          "Editable PPTX / Keynote",
-        ],
-      },
-      {
-        name: "Pro",
-        price: "$250",
-        featured: true,
-        desc: "Full narrative + financials.",
-        deliverables: [
-          "25 slides",
-          "Full pitch narrative",
-          "Financial slide template",
-          "Investor-ready design",
-          "2 revision rounds",
-        ],
-      },
-      {
-        name: "Enterprise",
-        price: "$500",
-        desc: "Full deck + data room.",
-        deliverables: [
-          "Unlimited slides",
-          "Full pitch narrative",
-          "Data room design",
-          "Leave-behind print version",
-          "Priority support",
-        ],
-      },
-    ],
-  },
-  "Publication Design": {
-    label: "Publication",
-    plans: [
-      {
-        name: "Basic",
-        price: "$150",
-        desc: "Up to 10 pages of layout.",
-        deliverables: [
-          "10-page layout design",
-          "Custom typography",
-          "Print-ready PDF",
-        ],
-      },
-      {
-        name: "Standard",
-        price: "$300",
-        featured: true,
-        desc: "Up to 30 pages + graphics.",
-        deliverables: [
-          "30-page editorial design",
-          "Custom illustrations",
-          "Photo editing",
-          "Print + digital PDF",
-        ],
-      },
-      {
-        name: "Extended",
-        price: "$550",
-        desc: "Large reports & publications.",
-        deliverables: [
-          "Unlimited pages",
-          "Full editorial system",
-          "Interactive PDF",
-          "Distribution file prep",
-          "Index & TOC design",
-        ],
-      },
-    ],
-  },
+/* The packages shown beside the form come straight from the Services page
+   data, so the names and inclusions here always match what a visitor just
+   read there. Scoped work (UI/UX, presentation, publication) has no tiers,
+   so it shows no package list. */
+const SECTION_TO_SERVICE = {
+  "brand-identity": "Brand Identity",
+  websites: "Website Design",
+  "graphic-design": "Graphic Design",
+  "event-branding": "Event Branding",
 };
+const SERVICE_PLANS = Object.fromEntries(
+  buildRateSections(FALLBACK_RATE)
+    .filter((sec) => SECTION_TO_SERVICE[sec.id])
+    .map((sec) => [
+      SECTION_TO_SERVICE[sec.id],
+      {
+        label: sec.heading,
+        plans: sec.tiers.map((t) => ({
+          name: t.name,
+          featured: t.featured,
+          desc: t.description,
+          deliverables: t.inherits
+            ? [`Everything in ${t.inherits}, plus:`, ...t.features]
+            : t.features,
+        })),
+      },
+    ]),
+);
 
 const INFO_ITEMS = [
   { icon: Clock01Icon, text: "Usually responds within 24 hours" },
