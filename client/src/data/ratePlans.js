@@ -292,11 +292,11 @@ export function buildRateSections(rate) {
       width: "standard",
       heading: "Brand identity",
       blurb:
-        "Your brand is the first impression. Every tier below is a complete identity — they differ in how far it reaches. Booking a brand and a website together takes 15% off the pair.",
+        "Your brand is the first impression. Every tier below is a complete identity — they differ in how far it reaches.",
       tiers: BRAND_TIERS.map((t) =>
         toCard({ ...t, name: PLANS[t.id].label }, rate, {
           cadence: "one-off project",
-          href: `/book?plan=${t.id}`,
+          href: `/contact?service=brand-identity&plan=${t.id}`,
           cta: `Talk about ${PLANS[t.id].label}`,
         }),
       ),
@@ -312,7 +312,7 @@ export function buildRateSections(rate) {
       tiers: WEBSITE_TIERS.map((t) =>
         toCard({ ...t, name: WEBSITE_NAMES[t.id] }, rate, {
           cadence: "one-off project",
-          href: `/book-website?plan=${t.id}`,
+          href: `/contact?service=websites&plan=${t.id}`,
           cta: `Talk about ${WEBSITE_NAMES[t.id]}`,
         }),
       ),
@@ -329,8 +329,8 @@ export function buildRateSections(rate) {
       tiers: FLYER_TIERS.map((t) =>
         toCard({ ...t, name: FLYER_NAMES[t.id] }, rate, {
           cadence: t.usd == null ? "priced per design" : "one-off pack",
-          href: `/book-flyer?plan=${t.id}`,
-          cta: t.usd == null ? "Request a quote" : "Book this pack",
+          href: `/contact?service=graphic-design&plan=${t.id}`,
+          cta: "Ask about this pack",
           perDesign: true,
         }),
       ),

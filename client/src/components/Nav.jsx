@@ -61,7 +61,7 @@ const Nav = () => {
     { to: "/about", label: "About" },
     { to: "/projects", label: "Projects" },
     { to: "/resume", label: "Résumé" },
-    { to: "/rate-details", label: "Rate Card" },
+    { to: "/services", label: "Services" },
   ];
 
   const isActive = (path) =>

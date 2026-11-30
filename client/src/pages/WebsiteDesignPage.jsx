@@ -7,7 +7,6 @@ import PageMeta from "../components/common/PageMeta";
 
 import niqsLogo from "../assets/partner/NiqsColor.svg";
 import adlmLogo from "../assets/partner/ADLMLogo.png";
-import marykidshubShot from "../assets/websiteThumbs/marykidshub.webp";
 
 const HERO_VIDEO =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_115655_b4d9cd77-feed-43cd-a198-af78ebdf1f7a.mp4";
@@ -50,12 +49,12 @@ const PROJECTS = [
     name: "Oluwatosin",
     category: "Personal Brand · Portfolio",
     description:
-      "A personal brand website built to position a seasoned professional in front of the right audience. Clean, confident, and structured around a single clear enquiry path.",
-    url: "https://oluwatosin-website.vercel.app/",
-    liveUrl: "https://oluwatosin-website.vercel.app/",
+      "A personal brand that works like an office. Visitors can read her story, buy her books, book a call, take a course from the lesson library, and her team runs it all from one admin.",
+    url: "https://theoluwatosin.com/",
+    liveUrl: "https://theoluwatosin.com/",
     logo: null,
     logoText: "OT",
-    scope: ["Website design", "Personal brand"],
+    scope: ["Website design + build", "Shop + payments", "Call booking", "Lesson library", "Admin"],
   },
   {
     id: "marykidshub",
@@ -67,9 +66,7 @@ const PROJECTS = [
     url: "https://www.marykidshub.com/",
     liveUrl: "https://www.marykidshub.com/",
     caseStudy: "/projects/mary-kids-hub",
-    // The site sends X-Frame-Options: SAMEORIGIN, so it cannot be embedded.
-    // A capture of the live homepage stands in for the iframe.
-    shot: marykidshubShot,
+    // Allows framing from richardenoch.com (frame-ancestors), so it runs live.
     logo: null,
     logoText: "MK",
     scope: [
@@ -78,6 +75,26 @@ const PROJECTS = [
       "Story worlds",
       "Book club",
       "Grown-ups path",
+    ],
+  },
+  {
+    id: "gqss",
+    number: "05",
+    name: "Global QS Student Summit",
+    category: "Event · Website and system",
+    description:
+      "The website and system a summit for 1,758 students from 21 countries ran on: registration, attending cards, emails, an organiser dashboard, a design studio for the hosts, a live stream on the site and certificates.",
+    url: "https://gqss26.vercel.app/",
+    liveUrl: "https://gqss26.vercel.app/",
+    caseStudy: "/projects/global-qs-student-summit",
+    logo: null,
+    logoText: "GQ",
+    scope: [
+      "Event branding",
+      "Registration",
+      "Organiser dashboard",
+      "Design studio",
+      "Live stream",
     ],
   },
 ];
@@ -507,7 +524,7 @@ const WebsiteDesignPage = () => (
       ))}
     </div>
 
-    <BuildSection />
+    <BuildSection compact />
   </div>
 );
 

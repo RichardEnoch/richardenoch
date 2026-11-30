@@ -769,11 +769,11 @@ export default function GqssProject() {
               </p>
               <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.7] text-white/70">
                 Physical or virtual, I can design your event as one complete experience, and build
-                the website and tools behind it if you need them. To learn more or book the service,
-                take a look at the rate card.
+                the website and tools behind it if you need them. To see what each package includes,
+                take a look at the Services page.
               </p>
               <Link
-                to="/rate-details#event-branding"
+                to="/services#event-branding"
                 className="mt-8 inline-flex items-center gap-2 rounded-lg px-6 py-3.5 text-[15px] font-bold text-black transition-[filter] hover:brightness-110"
                 style={{ background: "linear-gradient(180deg,#7BF003 0%,#3E7B00 100%)" }}
               >

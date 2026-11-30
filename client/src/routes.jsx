@@ -128,6 +128,8 @@ export const routes = [
       { path: "whitespace-designs", element: <WhitespacePage /> },
       { path: "ydpay-designs", element: <YDpayDesignPage /> },
       { path: "website-design", element: <WebsiteDesignPage /> },
+      { path: "services", element: <RateDetails /> },
+      // The old name, so existing links and bookmarks still land.
       { path: "rate-details", element: <RateDetails /> },
       { path: "book", element: <BookPlan /> },
       { path: "book-flyer", element: <BookFlyer /> },

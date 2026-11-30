@@ -1,22 +1,43 @@
 import React, { useState, useEffect } from "react";
 import LazyVideo from "../components/common/LazyVideo";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Clock01Icon, Globe02Icon, ZapIcon } from "hugeicons-react";
 import confetti from "canvas-confetti";
 import PageMeta from "../components/common/PageMeta";
 import { Button, Input, Textarea, Label, Field } from "../components/ui";
 import { OWNER } from "../config/plans";
+import { submitBooking } from "../api/bookings";
 
 const SERVICE_OPTIONS = [
-  "UI / UX Design",
   "Brand Identity",
-  "Logo Design",
   "Website Design",
+  "Graphic Design",
+  "Event Branding",
+  "UI / UX Design",
   "Presentation Design",
-  "Pitch Deck Design",
   "Publication Design",
   "Enquiries",
+];
+
+/* The Services page links here as /contact?service=<section>&plan=<tier>,
+   so the form opens with that choice already made. */
+const SERVICE_FROM_PARAM = {
+  "brand-identity": "Brand Identity",
+  websites: "Website Design",
+  "graphic-design": "Graphic Design",
+  "event-branding": "Event Branding",
+  "ui-ux": "UI / UX Design",
+  "presentation-design": "Presentation Design",
+  "publication-design": "Publication Design",
+};
+
+/* A rough budget, so a reply can be shaped to it. Ranges, not prices. */
+const BUDGETS = [
+  "Under ₦500,000",
+  "₦500,000 to ₦2,000,000",
+  "Above ₦2,000,000",
+  "Not sure yet",
 ];
 
 // Package data sourced from ratePlansData.js / backend
@@ -438,7 +459,7 @@ const PackageSummary = ({ service, data }) => {
                     <span
                       className={`text-xs font-bold tabular-nums ${isOpen ? "text-lime-400" : plan.featured ? "text-white/70" : "text-white/45"}`}
                     >
-                      {plan.price}
+                      {null}
                     </span>
                     <svg
                       viewBox="0 0 12 12"
@@ -511,10 +532,10 @@ const PackageSummary = ({ service, data }) => {
 
       {/* Rate card link */}
       <Link
-        to="/rate-details"
+        to="/services"
         className="flex items-center gap-1 text-[11px] text-white/30 transition hover:text-white/60"
       >
-        Full details on the rate card
+        See everything each package includes
         <svg viewBox="0 0 12 12" fill="none" className="h-3 w-3">
           <path
             d="M2.5 6h7M6.5 3l3 3-3 3"
@@ -640,14 +661,20 @@ const SuccessScreen = ({ onDiveBack }) => {
 // ─── Contact Page ─────────────────────────────────────────────────────────────
 const Contact = () => {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const fromService = SERVICE_FROM_PARAM[params.get("service")] || "";
+  const fromPlan = params.get("plan") || "";
   const [form, setForm] = useState({
     fullName: "",
     email: "",
-    service: "",
+    service: fromService,
+    budget: "",
     message: "",
   });
   const [status, setStatus] = useState("idle");
-  const [activePreview, setActivePreview] = useState(null);
+  const [activePreview, setActivePreview] = useState(
+    fromService && SERVICE_PLANS[fromService] ? fromService : null,
+  );
 
   const handleChange = (e) =>
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
@@ -659,11 +686,30 @@ const Contact = () => {
     setActivePreview(next && SERVICE_PLANS[next] ? next : null);
   };
 
+  /* This used to wait 0.7s and show "sent" without sending anything. It now
+     saves the message with the booking requests, and says so honestly when
+     it can't, with the email address as the way through. */
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("loading");
-    await new Promise((r) => setTimeout(r, 700));
-    setStatus("success");
+    try {
+      await submitBooking({
+        service: "enquiry",
+        plan: fromPlan || null,
+        answers: {
+          full_name: form.fullName,
+          email: form.email,
+          service: form.service || null,
+          package: fromPlan || null,
+          budget: form.budget || null,
+          message: form.message,
+          page: "contact",
+        },
+      });
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const handleDiveBack = () => {
@@ -873,6 +919,28 @@ const Contact = () => {
                     </div>
                   )}
 
+                  <Field label="Rough budget (optional)">
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      {BUDGETS.map((b) => {
+                        const on = form.budget === b;
+                        return (
+                          <button
+                            type="button"
+                            key={b}
+                            onClick={() => setForm((p) => ({ ...p, budget: on ? "" : b }))}
+                            className={`rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition ${
+                              on
+                                ? "border-lime-400/60 bg-lime-400/15 text-lime-200"
+                                : "border-white/[0.08] bg-white/5 text-white/45 hover:border-white/15 hover:text-white/65"
+                            }`}
+                          >
+                            {b}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </Field>
+
                   <Field label="Message">
                     <Textarea
                       name="message"
@@ -893,6 +961,15 @@ const Contact = () => {
                   >
                     {status === "loading" ? "Sending…" : "Send Message"}
                   </Button>
+                  {status === "error" && (
+                    <p className="rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-[13px] leading-[1.5] text-red-200">
+                      Your message didn't send. Please email me at{" "}
+                      <a className="underline" href={`mailto:${OWNER.email}`}>
+                        {OWNER.email}
+                      </a>{" "}
+                      and I'll reply there.
+                    </p>
+                  )}
                 </form>
 
                 <p className="text-center text-xs text-white/25">

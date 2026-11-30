@@ -1,59 +1,16 @@
-import React, { useRef, useEffect } from "react";
+import React from "react";
 
-const HLS_SRC =
-  "https://stream.mux.com/4IMYGcL01xjs7ek5ANO17JC4VQVUTsojZlnw4fXzwSxc.m3u8";
+/* The hero used to stream its background from Mux over HLS. That stream now
+   answers 403, so the hero was a still frame. The loop is served from this
+   site instead: no third party, no hls.js, nothing to expire. */
+const VIDEO_SRC = "/background-loop.mp4";
 
 const RateHero = () => {
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    /* hls.js is ~150 kB and only this one hero needs it, so it is fetched
-       when the hero mounts rather than bundled into the page. Nothing waits
-       on it: the poster frame and the whole rest of the page are already
-       painted by the time it lands.
-
-       hls.js first, native second.
-       These were the other way round, and the hero has been black in every
-       browser except Safari ever since. Chrome answers canPlayType() for
-       HLS with "maybe" — truthy — but cannot actually play it, so the
-       native branch always won, hls.js never initialised, and the element
-       failed with MEDIA_ERR_SRC_NOT_SUPPORTED behind an opaque gradient
-       where nothing looked broken.
-
-       Media Source Extensions is the real test. Safari has no MSE for HLS
-       and plays it natively; everything else needs hls.js. */
-    let hls;
-    let cancelled = false;
-
-    import("hls.js").then(({ default: Hls }) => {
-      if (cancelled) return;
-      if (Hls.isSupported()) {
-        hls = new Hls({
-          startLevel: -1,
-          capLevelToPlayerSize: false,
-          maxBufferLength: 30,
-          abrEwmaDefaultEstimate: 5000000,
-        });
-        hls.loadSource(HLS_SRC);
-        hls.attachMedia(video);
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = HLS_SRC;
-      }
-    });
-
-    return () => {
-      cancelled = true;
-      if (hls) hls.destroy();
-    };
-  }, []);
-
   return (
     <section className="relative w-full min-h-screen bg-black flex flex-col overflow-visible">
       <div className="absolute inset-0 overflow-hidden">
         <video
-          ref={videoRef}
+          src={VIDEO_SRC}
           autoPlay
           muted
           loop

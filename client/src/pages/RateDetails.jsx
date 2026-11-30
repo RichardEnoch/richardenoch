@@ -1,6 +1,5 @@
 // src/pages/RateDetails.jsx
 import React from "react";
-import RateHero from "../components/Rate/RateHero";
 import PricingTiers from "../components/Rate/PricingTiers";
 import WorkImg from "../components/Home/WorkImg";
 import BuildSection from "../components/Home/BuildSection";
@@ -11,17 +10,11 @@ const RateDetails = () => {
   return (
     <div className="text-white bg-black">
       <PageMeta
-        title="Rate Details"
-        description="View Richard Enoch's design packages and pricing — brand identity, UI/UX, graphic design, and more. Choose the plan that fits your project."
-        url="/rate-details"
+        title="Services"
+        description="Brand identity, websites, graphic design, event branding and more. See what each package includes, then tell Richard Enoch about your project."
+        url="/services"
       />
-      <SectionReveal delay={0}>
-        <RateHero />
-      </SectionReveal>
-
-      <div className="relative z-10 -mt-24">
-        <PricingTiers />
-      </div>
+      <PricingTiers />
 
       {/* A loop of the actual work, between the prices and the enquiry. It
           answers the question the price raises — what does this buy — without

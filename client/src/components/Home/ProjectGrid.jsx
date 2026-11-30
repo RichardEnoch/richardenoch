@@ -28,6 +28,7 @@ import adlmSystemThumb from "../../assets/ADLM/site/designsystem.webp";
 import adlmProductThumb from "../../assets/ADLM/site/dashboard.webp";
 import adlmSocialThumb from "../../assets/ADLM/gallery/gal-02.webp";
 import cleansteadThumb from "../../assets/Cleanstead/signage.webp";
+import webGqss from "../../assets/GQSS/site-home.webp";
 import { linkIsLive } from "../../config/featureFlags";
 import { asset } from "../../data/adlmAssets";
 
@@ -454,7 +455,7 @@ const WEB_PROJECTS = [
     name: "Oluwatosin",
     category: "Personal Brand · Portfolio",
     thumb: webOluwatosin,
-    live: "https://oluwatosin-website.vercel.app/",
+    live: "https://theoluwatosin.com/",
   },
   {
     id: "niqs",
@@ -477,6 +478,14 @@ const WEB_PROJECTS = [
     thumb: webMaryKidsHub,
     live: "https://www.marykidshub.com/",
     caseStudy: "/projects/mary-kids-hub",
+  },
+  {
+    id: "gqss",
+    name: "Global QS Student Summit",
+    category: "Event · Website and system",
+    thumb: webGqss,
+    live: "https://gqss26.vercel.app/",
+    caseStudy: "/projects/global-qs-student-summit",
   },
 ];
 

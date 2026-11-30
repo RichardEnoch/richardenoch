@@ -84,7 +84,7 @@ create table if not exists public.booking_requests (
   email       text,
   answers     jsonb not null default '{}'::jsonb,
 
-  constraint booking_service_valid check (service in ('brand', 'website', 'flyer')),
+  constraint booking_service_valid check (service in ('brand', 'website', 'flyer', 'event', 'enquiry')),
   constraint booking_email_len     check (email is null or char_length(email) <= 160)
 );
 
@@ -101,3 +101,9 @@ create policy "anyone may submit a booking"
 -- Deliberately no select policy. With RLS on and no policy granting it,
 -- reads are refused, so the anon key cannot enumerate other people's briefs
 -- and contact details. Read them in the dashboard.
+
+-- 2026-11-30: the contact form and event-branding enquiries also land here.
+-- Run once on the live database (Supabase > SQL editor):
+alter table public.booking_requests drop constraint if exists booking_service_valid;
+alter table public.booking_requests add constraint booking_service_valid
+  check (service in ('brand', 'website', 'flyer', 'event', 'enquiry'));

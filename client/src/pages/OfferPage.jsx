@@ -48,7 +48,7 @@ export default function OfferPage() {
           </h1>
           <p className="mb-6 text-sm text-neutral-400">{error}</p>
           <Link
-            to="/rate-details"
+            to="/services"
             className="text-sm text-lime-400 hover:underline"
           >
             See the standard packages →

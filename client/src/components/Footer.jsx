@@ -47,7 +47,7 @@ const NAVIGATE_LINKS = [
   { label: "About", to: "/about" },
   { label: "Résumé", to: "/resume" },
   { label: "Projects", to: "/projects" },
-  { label: "Rate Card", to: "/rate-details" },
+  { label: "Services", to: "/services" },
   { label: "Contact", to: "/contact" },
   { label: "Leave a Testimonial", to: "/testimonial" },
 ];
@@ -56,14 +56,12 @@ const WORK_COL_A = [
   { label: "Website Design", to: "/website-design" },
   { label: "Graphic Design", to: "/graphic-design" },
   { label: "Product Design", to: "/product-design" },
-  { label: "Book a Flyer", to: "/book-flyer" },
 ];
 
 const WORK_COL_B = [
   { label: "Brand Identity", to: "/brand-identity" },
   { label: "Publication Design", to: null },
   { label: "Presentation Design", to: "/presentation-design" },
-  { label: "Book a Website", to: "/book-website" },
 ];
 
 /* ── MAGNETIC LINK ── */

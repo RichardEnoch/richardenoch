@@ -12,7 +12,7 @@ const DEFAULT_FAQS = [
   },
   {
     q: "How does booking work?",
-    a: "Pick a service and plan from the rate card, hit Book Service, and fill the short project questionnaire. The moment you submit, we both receive an email with a copy of your answers, an invoice, and the terms that govern the project — everything documented from minute one.",
+    a: "Pick a service and package on the Services page and send me a message about your project. The moment you submit, we both receive an email with a copy of your answers, an invoice, and the terms that govern the project — everything documented from minute one.",
   },
   {
     q: "How is payment structured?",

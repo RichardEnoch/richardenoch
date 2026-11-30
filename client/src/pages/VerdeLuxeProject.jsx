@@ -788,7 +788,7 @@ const VerdeLuxeProject = () => (
                 a short questionnaire, and we begin.
               </p>
               <Link
-                to="/rate-details"
+                to="/services"
                 className={buttonClasses("primary", "md")}
               >
                 See the plans

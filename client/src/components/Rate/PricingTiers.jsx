@@ -23,7 +23,6 @@ import { CheckmarkCircle02Icon, ArrowRight01Icon } from "hugeicons-react";
 import { buttonClasses } from "../ui/Button";
 import SectionReveal from "../common/SectionReveal";
 import {
-  getFxRate,
   FALLBACK_RATE,
   buildRateSections,
   SCOPED_SERVICES,
@@ -81,16 +80,15 @@ const TierCard = ({ tier }) => (
       </p>
     </div>
 
+    {/* Prices are agreed in conversation, from the scope and timeline, so
+        the card says how it is priced rather than a figure that might put
+        someone off before they have asked. */}
     <div>
       <div className="my-5 h-px w-full bg-white/10" />
 
-      <p className="type-h1 text-white">{tier.priceMain}</p>
-      <p className="mt-2 text-[15px] text-white/50">{tier.priceSub}</p>
-      <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.22em] text-white/30">
-        {tier.cadence}
-      </p>
+      <p className="text-[17px] font-semibold text-white">Quoted on your scope</p>
       {tier.duration && (
-        <p className="mt-4 text-[14px] font-medium text-lime-300/85">
+        <p className="mt-2 text-[14px] font-medium text-lime-300/85">
           <span className="text-white/35">Delivery</span> · {tier.duration}
         </p>
       )}
@@ -177,7 +175,7 @@ const ServicePicker = ({ items }) => (
 /* The services stay pinned under the nav while you scroll the prices, with
    the one on screen highlighted, so switching is always one click. */
 const ServiceBar = ({ items, active }) => (
-  <div className="sticky top-[76px] z-30 mt-14 border-y border-white/8 bg-[#050505]/85 backdrop-blur-md">
+  <div className="sticky top-[76px] z-30 border-y border-white/8 bg-[#050505]/85 backdrop-blur-md">
     <nav className="mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-4 py-3 lg:px-6" aria-label="Services">
       {items.map((s) => {
         const on = active === s.id;
@@ -204,14 +202,7 @@ const ServiceBar = ({ items, active }) => (
 const PricingTiers = () => {
   /* Brand prices are quoted in dollars, website and flyer prices in naira.
      Both are shown in both currencies, so the card needs the live rate. */
-  const [fxRate, setFxRate] = useState(FALLBACK_RATE);
-  useEffect(() => {
-    let alive = true;
-    getFxRate().then((r) => alive && setFxRate(r));
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const fxRate = FALLBACK_RATE;
 
   const sections = useMemo(() => buildRateSections(fxRate), [fxRate]);
   const picks = useMemo(
@@ -237,7 +228,7 @@ const PricingTiers = () => {
   }, [picks]);
 
   return (
-    <section className="relative w-full bg-[#050505] pb-24 pt-16 lg:pb-28 lg:pt-20">
+    <section className="relative w-full bg-[#050505] pb-24">
       {/* Lime radial glows sit behind every section on this site. */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[-80px] top-0 h-72 w-72 rounded-full bg-lime-500/12 blur-[190px]" />
@@ -245,42 +236,41 @@ const PricingTiers = () => {
       </div>
 
       <div className="relative">
-        {/* ── Intro ── */}
-        <div className={SHELL.standard}>
-          <SectionReveal delay={0}>
-            <div className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur">
-              <span className="text-[12px] font-semibold tracking-[-0.02em] text-white">
-                The rate card
-              </span>
-            </div>
+        {/* ── Hero: the services themselves, over the loop ── */}
+        <div className="relative -mt-16 overflow-hidden pb-14 pt-36 lg:-mt-20 lg:pb-16 lg:pt-44">
+          <div className="pointer-events-none absolute inset-0">
+            <video
+              src="/background-loop.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="h-full w-full object-cover brightness-[0.7] saturate-[0.9]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-[#050505]" />
+          </div>
 
-            <h2 className="type-display-2 mt-6 max-w-[16ch] bg-gradient-to-b from-[#FFFFFF] to-[#8E8E8E] bg-clip-text text-transparent">
-              Every price, on one page.
-            </h2>
+          <div className={`relative ${SHELL.standard}`}>
+            <SectionReveal delay={0}>
+              <div className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur">
+                <span className="text-[12px] font-semibold tracking-[-0.02em] text-white">
+                  Services
+                </span>
+              </div>
 
-            <p className="type-measure mt-6 text-[17px] leading-[1.6] text-white/60">
-              Pick the service you came for and go straight to its prices.
-              Everything a package includes is listed on its card.
-              A {DEPOSIT_PCT}% deposit starts any booking.
-            </p>
+              <h1 className="type-display-2 mt-6 max-w-[18ch] bg-gradient-to-b from-[#FFFFFF] to-[#8E8E8E] bg-clip-text text-transparent [text-wrap:balance]">
+                What can I help you with?
+              </h1>
 
-            <p className="mt-10 text-[13px] font-semibold uppercase tracking-[0.2em] text-white/40">
-              What do you need?
-            </p>
-            <ServicePicker items={picks} />
+              <p className="type-measure mt-6 text-[17px] leading-[1.6] text-white/70">
+                Pick a service to see what each package includes. Every project is
+                quoted on its scope and timeline, so tell me what you have in mind
+                and we'll shape it together.
+              </p>
 
-            <p className="mt-6 max-w-[70ch] text-[13px] leading-[1.6] text-white/35">
-              Type licensing, stock and print proofs are quoted at cost on top
-              of the figures below. Where a project needs a typeface bought or
-              drawn, you see what it costs and nothing is marked up.
-            </p>
-
-            <p className="mt-3 max-w-[70ch] text-[13px] leading-[1.6] text-white/35">
-              Naira and dollar figures are the same price in two currencies,
-              converted at ₦{Math.round(fxRate).toLocaleString("en-NG")} to $1.
-              The rate moves, so treat the second figure as an estimate.
-            </p>
-          </SectionReveal>
+              <ServicePicker items={picks} />
+            </SectionReveal>
+          </div>
         </div>
 
         <ServiceBar items={picks} active={active} />

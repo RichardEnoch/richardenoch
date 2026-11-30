@@ -14,7 +14,7 @@
 
   <!-- The two doors -->
   <url><loc>https://richardenoch.com/resume</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://richardenoch.com/rate-details</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://richardenoch.com/services</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
 
   <!-- Disciplines -->
   <url><loc>https://richardenoch.com/brand-identity</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
