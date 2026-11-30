@@ -4,7 +4,7 @@
 // renderer (entry-server.jsx), so the pre-rendered HTML and the live app can
 // never disagree about which page lives at which address.
 import React from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams, useRouteError } from "react-router-dom";
 import App from "./App.jsx";
 import Home from "./pages/Home.jsx";
 const About = React.lazy(() => import("./pages/About.jsx"));
@@ -74,6 +74,26 @@ const AdlmProduct = React.lazy(
   () => import("./pages/featured/AdlmProduct.jsx"),
 );
 
+// If a page's code can't load (usually a tab left open across a deploy),
+// reload once to fetch the new version; otherwise show a plain message.
+// eslint-disable-next-line react-refresh/only-export-components
+const RouteError = () => {
+  const err = useRouteError();
+  const stale = /dynamically imported module|Importing a module script failed/i.test(String(err?.message || err));
+  if (stale && typeof window !== "undefined" && !sessionStorage.getItem("chunk-reload")) {
+    sessionStorage.setItem("chunk-reload", "1");
+    window.location.reload();
+    return null;
+  }
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#050505] px-6 text-center text-white">
+      <h1 className="text-3xl font-bold">Something went wrong</h1>
+      <p className="text-neutral-400">Please refresh the page.</p>
+      <a href="/" className="text-lime-400 hover:underline">Go home</a>
+    </div>
+  );
+};
+
 // Redirect component that preserves slug params. (Lives beside the route
 // table on purpose; fast refresh does not matter for a one-line redirect.)
 // eslint-disable-next-line react-refresh/only-export-components
@@ -86,6 +106,7 @@ export const routes = [
   {
     path: "/",
     element: <App />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <About /> },

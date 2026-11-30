@@ -22,6 +22,9 @@ export default function QuoteCard({
   initials,
   pending = false,
   accent = G,
+  /* Shorter excerpts in the client's own words, shown under the main quote
+     when the full testimonial is too long for one card. */
+  highlights = [],
 }) {
   return (
     <figure
@@ -51,6 +54,19 @@ export default function QuoteCard({
           </p>
         )}
       </blockquote>
+
+      {!pending && highlights.length > 0 && (
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {highlights.map((h) => (
+            <div key={h.label} className="border-l-2 pl-4" style={{ borderColor: `${accent}55` }}>
+              <p className="text-[12px] font-bold uppercase tracking-[0.18em]" style={{ color: accent }}>
+                {h.label}
+              </p>
+              <p className="mt-2.5 text-[15.5px] leading-[1.65] text-white/70">“{h.text}”</p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <figcaption className="mt-10 flex items-center gap-4 border-t border-white/8 pt-7">
         {photo ? (

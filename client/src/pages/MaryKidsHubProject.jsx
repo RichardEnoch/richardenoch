@@ -879,9 +879,9 @@ export default function MaryKidsHubProject() {
           }}
         />
 
-        <Blend />
+        <Blend h={32} />
 
-        <BuildSection />
+        <BuildSection compact />
         <div className="h-16 lg:hidden" />
       </div>
     </div>

@@ -79,6 +79,7 @@ import email from "../assets/GQSS/email.webp";
 import studioAdmin from "../assets/GQSS/studio-admin.webp";
 import lanyard from "../assets/GQSS/event-lanyard.webp";
 import questionGlass from "../assets/GQSS/question-glass.webp";
+import oluwatosin from "../assets/GQSS/oluwatosin.webp";
 
 const LIVE = "https://gqss26.vercel.app";
 const BLUE = "#2F6BFF"; // the Summit's own blue, used lightly
@@ -421,7 +422,7 @@ export default function GqssProject() {
               <P className="mb-5">
                 In April, the International Quantity Surveying Students' Forum hosted Africa 2035, a
                 virtual roundtable for quantity surveying students, and I handled the design and the
-                registration website. It went well. There were a few glitches along the way,
+                registration website. It went well, drawing 977 attendees against the forum's target of 1,000. There were a few glitches along the way,
                 especially during registration, because the form was saving into a spreadsheet and
                 entries weren't always getting through. We found the problem and fixed it.
               </P>
@@ -478,13 +479,13 @@ export default function GqssProject() {
                 background: `radial-gradient(ellipse at 0% 0%, ${G}1A 0%, transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01))`,
               }}
             >
-              {/* A glass question mark, large and tilted; its black ground melts into the card. */}
+              {/* A glass question mark, cut out, large and tilted. */}
               <img
                 src={questionGlass}
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
-                className="pointer-events-none absolute -right-10 top-1/2 hidden w-[440px] max-w-none -translate-y-1/2 rotate-[12deg] mix-blend-lighten lg:block"
+                className="pointer-events-none absolute right-[6%] top-1/2 hidden h-[118%] w-auto max-w-none -translate-y-1/2 rotate-[16deg] drop-shadow-[0_0_40px_rgba(163,230,53,0.35)] lg:block"
               />
               <p className="relative text-[12px] font-bold uppercase tracking-[0.2em]" style={{ color: G }}>
                 The question I had to answer
@@ -677,13 +678,29 @@ export default function GqssProject() {
                 day. The organisers tracked every registration, emailed everyone and made every
                 speaker, panelist and rep flyer themselves, without coming back to me for each one.
                 Delegates shared their attending cards, watched live on the site, and left with
-                certificates in their own names.
+                certificates in their own names. The forum also saw its social media following grow
+                by 120% over the campaign.
               </P>
             </Rise>
           </Prose>
           <Rise className="mt-12">
             <QuoteCard
-              pending
+              quote="He didn't just make the event look good; he helped us communicate its value, build anticipation, and create a more engaging experience for our audience."
+              highlights={[
+                {
+                  label: "Working together",
+                  text: "Rather than simply executing instructions, he brought his expertise to the table and helped us identify what the event actually needed.",
+                },
+                {
+                  label: "The impact",
+                  text: "We recorded a remarkable 120% increase in our social media followers, benefited from a functional event dashboard, and had additional support for our live-streaming experience.",
+                },
+                {
+                  label: "Her recommendation",
+                  text: "I would confidently recommend him to major event organisers, international organisations, cross-continental initiatives, and businesses looking to elevate their digital presence.",
+                },
+              ]}
+              photo={oluwatosin}
               name="Oluwatosin Adebiyi"
               initials="OA"
               role="Chairperson, International Quantity Surveying Students' Forum"
@@ -791,8 +808,8 @@ export default function GqssProject() {
           }}
         />
 
-        <Blend />
-        <BuildSection />
+        <Blend h={32} />
+        <BuildSection compact />
         <div className="h-16 lg:hidden" />
       </div>
     </div>

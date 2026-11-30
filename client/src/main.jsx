@@ -4,10 +4,24 @@ import ReactDom from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import { routes } from "./routes.jsx";
 
 const router = createBrowserRouter(routes);
+
+/* After a deploy, a tab opened on the old version asks for page code that no
+   longer exists. Reload once to pick up the new version instead of showing
+   an error. The flag stops a reload loop if something else is wrong. */
+window.addEventListener("vite:preloadError", (e) => {
+  e.preventDefault();
+  if (sessionStorage.getItem("chunk-reload")) return;
+  sessionStorage.setItem("chunk-reload", "1");
+  window.location.reload();
+});
+window.addEventListener("load", () => {
+  setTimeout(() => sessionStorage.removeItem("chunk-reload"), 10000);
+});
 
 const app = (
   <React.StrictMode>
@@ -21,6 +35,9 @@ const app = (
       <MotionConfig reducedMotion="user">
         <RouterProvider router={router} />
       </MotionConfig>
+      {/* Vercel Web Analytics: page views, referrers and countries. Turned on
+          in the Vercel project's Analytics tab; this sends the data there. */}
+      <Analytics />
     </HelmetProvider>
   </React.StrictMode>
 );

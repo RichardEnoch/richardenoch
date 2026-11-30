@@ -14,12 +14,18 @@ const cardVariants = {
   },
 };
 
-const BuildSection = () => {
+const BuildSection = ({ compact = false }) => {
   const navigate = useNavigate();
   const [, setSubtextReady] = useState(false);
 
   return (
-    <section className="relative w-full bg-[#050505] py-16 lg:py-24">
+    <section
+      className={`relative w-full bg-[#050505] ${
+        /* Case studies end on a "Where next" band right above this, so they
+           ask for less space around it. */
+        compact ? "pb-10 pt-4 lg:pb-12 lg:pt-6" : "py-16 lg:py-24"
+      }`}
+    >
       <div className="relative mx-auto max-w-[1200px] px-4 lg:px-6">
         {/* Main card */}
         <motion.div
