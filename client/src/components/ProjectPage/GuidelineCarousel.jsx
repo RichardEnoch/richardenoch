@@ -32,8 +32,39 @@ function useIsMobile() {
   return isMobile;
 }
 
+/* A recorded slide: loads once it is the current slide or a neighbour, and
+   plays only while it is the current one. */
+function SlideVideo({ slide, active, near, style, className }) {
+  const ref = useRef(null);
+  const [load, setLoad] = useState(false);
+  if (near && !load) setLoad(true);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (active && load) {
+      v.currentTime = 0;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    } else v.pause();
+  }, [active, load]);
+  return (
+    <video
+      ref={ref}
+      src={load ? slide.video : undefined}
+      poster={slide.poster || slide.src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={slide.alt}
+      className={className}
+      style={style}
+    />
+  );
+}
+
 /* ─── single slide card ─── */
-function SlideCard({ slide, index, rawIndex, isMobile, portrait }) {
+function SlideCard({ slide, index, rawIndex, isMobile, portrait, activeIndex }) {
   /* A slide with no caption keeps the original full-bleed sizing — the five
      pages that used this component before captions existed must not change. */
   const hasCaption = Boolean(slide.title || slide.caption);
@@ -100,7 +131,22 @@ function SlideCard({ slide, index, rawIndex, isMobile, portrait }) {
           frame below resolve against it, and when it was auto-height the
           frames collapsed to nothing on every page using this component. */}
       <div className="flex h-full w-full flex-col items-center justify-center gap-4">
-        {slide.src ? (
+        {slide.video ? (
+          <SlideVideo
+            slide={slide}
+            active={index === activeIndex}
+            near={Math.abs(index - activeIndex) <= 1}
+            className="rounded-xl sm:rounded-2xl border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
+            style={{
+              maxWidth: "90%",
+              maxHeight: isMobile ? "52vh" : "58vh",
+              width: "auto",
+              height: "auto",
+              aspectRatio: "16 / 10",
+              background: "#0d0f13",
+            }}
+          />
+        ) : slide.src ? (
           <img
             src={slide.src}
             alt={slide.alt}
@@ -194,7 +240,7 @@ export default function GuidelineCarousel({
 }) {
   const portrait = orientation !== "landscape";
   /* only use slides that have an actual image */
-  const filledSlides = slides.filter((s) => s.src);
+  const filledSlides = slides.filter((s) => s.src || s.video);
   const hasContent = filledSlides.length > 0;
   const activeSlides = hasContent ? filledSlides : slides;
 
@@ -308,6 +354,7 @@ export default function GuidelineCarousel({
               rawIndex={slideIndex}
               isMobile={isMobile}
               portrait={portrait}
+              activeIndex={activeIndex}
             />
           ))}
         </div>

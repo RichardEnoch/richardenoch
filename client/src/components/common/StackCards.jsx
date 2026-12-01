@@ -39,7 +39,9 @@ const Card = ({ child, i, n, top, step, gap, progress, reduced, last }) => {
   const scale = useTransform(progress, [from, to], [1, 1 - 0.04 * (n - i)], {
     clamp: true,
   });
-  const opacity = useTransform(progress, [from, to], [1, 0.45], {
+  /* Dim with a shade laid over the card, not with opacity: a translucent
+     card lets the one beneath show through its text. */
+  const shade = useTransform(progress, [from, to], [0, 0.55], {
     clamp: true,
   });
 
@@ -53,13 +55,17 @@ const Card = ({ child, i, n, top, step, gap, progress, reduced, last }) => {
       }}
     >
       <motion.div
-        style={
-          reduced || last
-            ? undefined
-            : { scale, opacity, transformOrigin: "50% 0%" }
-        }
+        className="relative"
+        style={reduced || last ? undefined : { scale, transformOrigin: "50% 0%" }}
       >
         {child}
+        {!reduced && !last && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-3xl bg-[#07090C]"
+            style={{ opacity: shade }}
+          />
+        )}
       </motion.div>
     </div>
   );

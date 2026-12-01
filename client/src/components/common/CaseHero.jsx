@@ -36,6 +36,8 @@ const CaseHero = ({
      pages laid out on the standard 1400px column pass "max-w-[1400px]" so the
      hero lines up with the sections under it. */
   width = "max-w-[1560px]",
+  /* "compact" sets a long title one step smaller. */
+  size = "default",
 }) => (
   <section
     className="relative flex w-full flex-col overflow-hidden"
@@ -115,7 +117,7 @@ const CaseHero = ({
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.24 }}
-          className="type-display-1 mb-6 max-w-[18ch] [text-wrap:balance]"
+          className={`${size === "compact" ? "type-display-2 max-w-[20ch]" : "type-display-1 max-w-[18ch]"} mb-6 [text-wrap:balance]`}
           style={{
             background: "linear-gradient(180deg,#ffffff 0%,#b4b4b4 100%)",
             WebkitBackgroundClip: "text",

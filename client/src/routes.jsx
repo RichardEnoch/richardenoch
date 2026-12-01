@@ -30,6 +30,9 @@ const CleansteadProject = React.lazy(
 );
 const BookRionProject = React.lazy(() => import("./pages/BookRionProject.jsx"));
 const GqssProject = React.lazy(() => import("./pages/GqssProject.jsx"));
+const OluwatosinProject = React.lazy(
+  () => import("./pages/OluwatosinProject.jsx"),
+);
 const MaryKidsHubProject = React.lazy(
   () => import("./pages/MaryKidsHubProject.jsx"),
 );
@@ -122,6 +125,7 @@ export const routes = [
       { path: "projects/book-rion", element: <BookRionProject /> },
       { path: "projects/mary-kids-hub", element: <MaryKidsHubProject /> },
       { path: "projects/global-qs-student-summit", element: <GqssProject /> },
+      { path: "projects/oluwatosin", element: <OluwatosinProject /> },
       { path: "projects/ydpay-brand", element: <YDpayBrandPage /> },
       { path: "graphic-design", element: <GraphicDesignPage /> },
       { path: "adlm-studio-designs", element: <ADLMStudioPage /> },

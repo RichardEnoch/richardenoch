@@ -456,6 +456,7 @@ const WEB_PROJECTS = [
     category: "Personal Brand · Portfolio",
     thumb: webOluwatosin,
     live: "https://theoluwatosin.com/",
+    caseStudy: "/projects/oluwatosin",
   },
   {
     id: "niqs",

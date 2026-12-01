@@ -41,6 +41,7 @@
   <!-- Website case studies -->
   <url><loc>https://richardenoch.com/projects/mary-kids-hub</loc><priority>0.8</priority></url>
   <url><loc>https://richardenoch.com/projects/global-qs-student-summit</loc><priority>0.8</priority></url>
+  <url><loc>https://richardenoch.com/projects/oluwatosin</loc><priority>0.8</priority></url>
 
   <!-- ADLM Studio: only the published pages -->
   <url><loc>https://richardenoch.com/projects/featured/adlm-studio/brand</loc><priority>0.8</priority></url>

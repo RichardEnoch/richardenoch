@@ -52,6 +52,7 @@ const PROJECTS = [
       "A personal brand that works like an office. Visitors can read her story, buy her books, book a call, take a course from the lesson library, and her team runs it all from one admin.",
     url: "https://theoluwatosin.com/",
     liveUrl: "https://theoluwatosin.com/",
+    caseStudy: "/projects/oluwatosin",
     logo: null,
     logoText: "OT",
     scope: ["Website design + build", "Shop + payments", "Call booking", "Lesson library", "Admin"],

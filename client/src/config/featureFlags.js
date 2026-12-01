@@ -30,7 +30,10 @@ export const ADLM_PAGES_LIVE = {
 export const ADLM_BASE = "/projects/featured/adlm-studio";
 
 /** Is one ADLM page published? */
-export const adlmLive = (page) => Boolean(ADLM_PAGES_LIVE[page]);
+// The local review build (VITE_SHOW_DRAFTS=1) shows every ADLM page, so
+// unpublished ones can be reviewed; the live site follows the map above.
+export const adlmLive = (page) =>
+  Boolean(ADLM_PAGES_LIVE[page]) || import.meta.env.VITE_SHOW_DRAFTS === "1";
 
 /** Any ADLM page published at all? Used to decide whether the hub is worth it. */
 export const anyAdlmLive = () => Object.values(ADLM_PAGES_LIVE).some(Boolean);
